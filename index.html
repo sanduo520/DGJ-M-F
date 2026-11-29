@@ -184,7 +184,7 @@ function initial(){
   };
 }
 let S=initial();
-const LS='gz-lightfest-mobile',LS_AT='gz-lightfest-mobile-at',LS_CLOUD='gz-cloud';
+const LS='gz-lightfest-mobile',LS_AT='gz-lightfest-mobile-at',LS_CLOUD='gz-cloud',LS_TAB='gz-lightfest-tab';
 try{const raw=localStorage.getItem(LS);if(raw)S=Object.assign(initial(),JSON.parse(raw));}catch(e){}
 let localAt=localStorage.getItem(LS_AT)||'';
 let cloudCfg={url:'',anonKey:'',auto:true,online:false,lastSync:'',cloudCount:null};
@@ -314,12 +314,17 @@ function model(){
 }
 
 /* ============ 渲染入口 ============ */
-let CUR=(()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'总表';})();
+let CUR=(()=>{
+  let h='';try{h=decodeURIComponent(location.hash.slice(1)||'');}catch(e){h=location.hash.slice(1);}
+  if(TABS.includes(h))return h;
+  try{const c=localStorage.getItem(LS_TAB);if(TABS.includes(c))return c;}catch(e){}
+  return '总表';
+})();
 let selDate=0;
 let expOpen=null;
 function blankDraft(){return {d:'',cat:'',subj:'',vendor:'',qty:null,amt:null,payer:'',status:''};}
 let draft=blankDraft();
-function go(t){save();CUR=t;try{history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo({top:0});}
+function go(t){save();CUR=t;try{localStorage.setItem(LS_TAB,t);history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo({top:0});}
 function render(){
   const M=model();
   document.getElementById('hsub').textContent=`${S.info.start} – ${S.info.end}｜${num(S.info.days)} 天｜${cloudReady()?'本机 + 云端同步':'数据存本机'}`;
