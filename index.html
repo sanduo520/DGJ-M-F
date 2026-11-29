@@ -14,6 +14,7 @@ html,body{margin:0;background:#EFF3F7;color:#16222e;
 header{padding:10px 0 0}
 .h1{background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.35}
 .h1 small{display:block;font-size:11.5px;font-weight:400;opacity:.85;margin-top:4px;font-style:italic}
+.cs{font-style:normal!important;opacity:.9;margin-top:3px}
 nav{position:sticky;top:0;z-index:20;background:#EFF3F7;display:flex;gap:6px;overflow-x:auto;padding:8px 0 6px;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav .t{flex:0 0 auto;padding:7px 13px;border-radius:16px;background:#fff;border:1px solid var(--bord);
@@ -101,7 +102,7 @@ input:focus,select:focus{border-color:var(--blue);background:#fff}
 <body>
 <div class="app">
 <header>
-  <div class="h1" id="h1">广州国际灯光节 · 旅拍项目收支总表<small id="hsub"></small></div>
+  <div class="h1" id="h1">广州国际灯光节 · 旅拍项目收支总表<small id="hsub"></small><small id="cloudStat" class="cs"></small></div>
   <nav id="nav"></nav>
 </header>
 <main id="view"></main>
@@ -149,10 +150,51 @@ function initial(){
   };
 }
 let S=initial();
-try{const raw=localStorage.getItem('gz-lightfest-mobile');if(raw)S=Object.assign(initial(),JSON.parse(raw));}catch(e){}
+const LS='gz-lightfest-mobile',LS_AT='gz-lightfest-mobile-at',LS_CLOUD='gz-cloud';
+try{const raw=localStorage.getItem(LS);if(raw)S=Object.assign(initial(),JSON.parse(raw));}catch(e){}
+let localAt=localStorage.getItem(LS_AT)||'';
+let cloudCfg={url:'',anonKey:''};
+try{cloudCfg=Object.assign(cloudCfg,JSON.parse(localStorage.getItem(LS_CLOUD)||'{}'));}catch(e){}
 let saveTimer=null;
-function save(){try{clearTimeout(saveTimer);saveTimer=setTimeout(()=>{localStorage.setItem('gz-lightfest-mobile',JSON.stringify(S));},120);}catch(e){}}
-function saveNow(){try{localStorage.setItem('gz-lightfest-mobile',JSON.stringify(S));}catch(e){}}
+function save(){try{clearTimeout(saveTimer);saveTimer=setTimeout(()=>{localStorage.setItem(LS,JSON.stringify(S));cloudPush();},120);}catch(e){}}
+function saveNow(){try{localStorage.setItem(LS,JSON.stringify(S));cloudPush();}catch(e){}}
+
+/* ============ 云端同步（Supabase REST） ============ */
+function cloudReady(){return !!(cloudCfg.url&&cloudCfg.anonKey);}
+function cloudBase(){return cloudCfg.url.replace(/\/+$/,'');}
+function cloudHeaders(){return {'apikey':cloudCfg.anonKey,'Authorization':'Bearer '+cloudCfg.anonKey,'Content-Type':'application/json'};}
+let pushTimer=null,lastPullAt='';
+function setCloudStatus(t){const el=document.getElementById('cloudStat');if(el)el.textContent=t;}
+function cloudPush(){
+  if(!cloudReady())return;
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(async()=>{
+    try{
+      localAt=new Date().toISOString();localStorage.setItem(LS_AT,localAt);
+      const body={id:'main',data:S,updated_at:localAt};
+      const r=await fetch(cloudBase()+'/rest/v1/ledger',{method:'POST',headers:cloudHeaders(),
+        Prefer:'resolution=merge-duplicates',body:JSON.stringify(body)});
+      if(!r.ok)throw new Error(r.status);
+      setCloudStatus('云端已同步');
+    }catch(e){setCloudStatus('云端同步失败，将重试');}
+  },1500);
+}
+async function cloudPull(){
+  if(!cloudReady())return;
+  try{
+    const r=await fetch(cloudBase()+'/rest/v1/ledger?id=eq.main&select=data,updated_at',{headers:cloudHeaders()});
+    if(!r.ok)throw new Error(r.status);
+    const rows=await r.json();
+    if(rows&&rows.length){const row=rows[0];
+      if(row.updated_at&&(!localAt||row.updated_at>localAt)){
+        S=Object.assign(initial(),row.data||{});localAt=row.updated_at;
+        localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem(LS_AT,localAt);render();
+      }
+      lastPullAt=row.updated_at||lastPullAt;
+    }
+    setCloudStatus(cloudReady()?'云端已连接':'云端未配置');
+  }catch(e){setCloudStatus('云端不可达');}
+}
 const num=v=>{const n=Number(v);return (v===''||v===null||v===undefined||Number.isNaN(n))?0:n;};
 const sum=a=>a.reduce((x,y)=>x+num(y),0);
 const r2=v=>Math.round(v*100)/100;
@@ -449,9 +491,15 @@ function paramsTab(M){
     `<div class="field"><label>${inp('sales.'+i+'.n',s.n,'txt')}</label>${sel('sales.'+i+'.mode',s.mode,['按天','按单','按比例','不计薪'])}</div>`).join('')}</div>`;
   let payers=`<div class="card">${S.payers.map((p,i)=>
     `<div class="field"><label>支付人 ${i+1}</label>${inp('payers.'+i,p,'txt')}</div>`).join('')}</div>`;
+  const cloud=`<div class="card">
+    ${field('项目地址 URL',inp('cloud.url',cloudCfg.url,'txt'))}
+    ${field('anon 公钥',inp('cloud.anonKey',cloudCfg.anonKey,'txt'))}
+    <div class="note">填好后自动双向同步，多设备打开同一份；密钥随页面下发，账本链接不要公开给无关人员。</div>
+  </div>`;
   return secBar('一、项目基本信息')+basic+secBar('二、分成与计提标准')+rates+
     secBar('三、负责人分成占比（%）')+owners+secBar('四、摄影师名单')+photos+
     secBar('五、销售名单')+sales+secBar('六、支付人名单')+payers+
+    secBar('七、云端同步（Supabase）')+cloud+
     `<div class="bar"><button class="btn ghost block" onclick="resetAll()">恢复初始数据</button></div>`;
 }
 function resetAll(){if(confirm('恢复为初始空白模板？当前填写内容会清空。')){S=initial();save();render();}}
@@ -478,6 +526,7 @@ document.addEventListener('change',e=>{
   if(!k)return;
   if(k.startsWith('pct.')) {setP(S,'rates.'+k.split('.')[1],num(el.value)/100);save();render();return;}
   if(k.startsWith('pctOwner.')) {setP(S,'owners.'+k.split('.')[1]+'.p',num(el.value)/100);save();render();return;}
+  if(k.startsWith('cloud.')){const f=k.split('.')[1];cloudCfg[f]=el.value;localStorage.setItem(LS_CLOUD,JSON.stringify(cloudCfg));setCloudStatus(cloudReady()?'云端已连接':'云端未配置');cloudPull();return;}
   if(k.startsWith('draft.')) {const f=k.split('.')[1];draft[f]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value;render();return;}
   let v=el.value;
   if(el.type==='number')v=v===''?null:Number(v);
@@ -500,8 +549,10 @@ function importData(inp){
   r.readAsText(f);inp.value='';
 }
 render();
+cloudPull();
+setInterval(cloudPull,15000);
 window.addEventListener('beforeunload',saveNow);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow();else cloudPull();});
 </script>
 </body>
 </html>
