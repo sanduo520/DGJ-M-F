@@ -91,6 +91,37 @@ input:focus,select:focus{border-color:var(--blue);background:#fff}
 .field.inline3 input{width:92px}
 .card.draft{border:1.5px solid var(--blue);background:#F7FBFE}
 
+
+.sync-head{display:flex;justify-content:space-between;align-items:baseline;margin:14px 4 10px}
+.sync-head h2{font-size:18px;color:var(--navy);margin:0}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:10px;padding:3px 10px;white-space:nowrap}
+.badge.ok{background:#E6F4EA;color:#1E8E3E}
+.badge.no{background:#FDECEA;color:#C0392B}
+.badge.warn{background:#FFF4E5;color:#B26A00}
+.acct{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#DCE6F1;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.acct-main{flex:1;min-width:0}
+.acct-name{font-size:15px;font-weight:700;color:#16222e;word-break:break-all;margin-bottom:4px}
+.stat2{display:flex;gap:12px;padding:10px 0}
+.stat2>div{flex:1}
+.stat2 .lab{font-size:12px;color:var(--grey)}
+.stat2 .val{font-size:18px;font-weight:700;color:var(--navy);margin-top:2px}
+.server-row{display:flex;justify-content:space-between;align-items:center;background:#F4F8FC;border-radius:10px;padding:12px 14px;margin-bottom:14px;gap:10px}
+.server-row .url{font-size:13px;color:#4c5d6e;word-break:break-all;flex:1}
+.sec-title{font-weight:700;font-size:15px;margin-bottom:10px;color:#16222e}
+.switch-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0 12px}
+.switch-row .mini{display:block}
+.switch{width:50px;height:30px;border-radius:16px;background:#CBD9E6;border:none;position:relative;flex:0 0 auto;transition:background .2s;padding:0}
+.switch span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.switch.on{background:var(--blue)}
+.switch.on span{left:23px}
+.btn-row{display:flex;gap:10px;margin-top:8px}
+.btn-row .btn{flex:1}
+.note-pink{background:#FDECEA;border:1px solid #F5C6C0;border-radius:12px;padding:12px 14px;margin-top:12px}
+.note-pink b{display:block;margin-bottom:6px;color:#8a2b22}
+.cfg{margin-top:12px;border-top:1px dashed #E7EDF4;padding-top:8px}
+.cfg summary{font-size:13px;color:var(--grey);list-style:none}
+
 @media(min-width:900px){
   .app{max-width:960px}
   .kpis{grid-template-columns:repeat(4,1fr)}
@@ -117,7 +148,7 @@ input:focus,select:focus{border-color:var(--blue);background:#fff}
 /* ============ 常量与初始数据 ============ */
 const DATES=['2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
 const DAYNOTE=['周五 · 开节首日','周六','周日','周一','周二','周三','周四','周五','周六','周日','周一 · 闭幕收官'];
-const TABS=['总表','收入','支出','每日','分成','参数'];
+const TABS=['总表','收入','支出','每日','分成','参数','同步'];
 const TKEY={'总表':'home','收入':'income','支出':'expense','每日':'daily','分成':'share','参数':'params'};
 
 function initial(){
@@ -153,8 +184,16 @@ let S=initial();
 const LS='gz-lightfest-mobile',LS_AT='gz-lightfest-mobile-at',LS_CLOUD='gz-cloud';
 try{const raw=localStorage.getItem(LS);if(raw)S=Object.assign(initial(),JSON.parse(raw));}catch(e){}
 let localAt=localStorage.getItem(LS_AT)||'';
-let cloudCfg={url:'',anonKey:''};
+let cloudCfg={url:'',anonKey:'',auto:true,online:false,lastSync:'',cloudCount:null};
 try{cloudCfg=Object.assign(cloudCfg,JSON.parse(localStorage.getItem(LS_CLOUD)||'{}'));}catch(e){}
+function persistCloud(){try{localStorage.setItem(LS_CLOUD,JSON.stringify(cloudCfg));}catch(e){}}
+function countRecords(st){
+  const income=st.income.filter(x=>num(x.amt)>0).length;
+  const qty=st.qty.flat().filter(v=>num(v)>0).length;
+  return st.manual.length+st.blanks.length+income+qty+st.sales.length+st.photos.length;
+}
+function hostOf(u){try{return new URL(String(u).startsWith('http')?u:'https://'+u).hostname;}catch(e){return u||'';}}
+function fmtSync(iso){try{const d=new Date(iso);const p=n=>String(n).padStart(2,'0');return `${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;}catch(e){return '—';}}
 let saveTimer=null;
 function save(){try{clearTimeout(saveTimer);saveTimer=setTimeout(()=>{localStorage.setItem(LS,JSON.stringify(S));cloudPush();},120);}catch(e){}}
 function saveNow(){try{localStorage.setItem(LS,JSON.stringify(S));cloudPush();}catch(e){}}
@@ -175,8 +214,9 @@ function cloudPush(){
       const r=await fetch(cloudBase()+'/rest/v1/ledger',{method:'POST',headers:cloudHeaders(),
         Prefer:'resolution=merge-duplicates',body:JSON.stringify(body)});
       if(!r.ok)throw new Error(r.status);
-      setCloudStatus('云端已同步');
-    }catch(e){setCloudStatus('云端同步失败，将重试');}
+      cloudCfg.online=true;cloudCfg.lastSync=new Date().toISOString();cloudCfg.cloudCount=countRecords(S);
+      persistCloud();setCloudStatus('云端已同步');
+    }catch(e){cloudCfg.online=false;persistCloud();setCloudStatus('云端同步失败，将重试');}
   },1500);
 }
 async function cloudPull(){
@@ -191,10 +231,16 @@ async function cloudPull(){
         localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem(LS_AT,localAt);render();
       }
       lastPullAt=row.updated_at||lastPullAt;
+      cloudCfg.cloudCount=countRecords(row.data||S);
     }
-    setCloudStatus(cloudReady()?'云端已连接':'云端未配置');
-  }catch(e){setCloudStatus('云端不可达');}
+    cloudCfg.online=true;cloudCfg.lastSync=new Date().toISOString();persistCloud();
+    setCloudStatus('云端已连接');
+  }catch(e){cloudCfg.online=false;persistCloud();setCloudStatus('云端不可达');}
 }
+async function manualSync(){await cloudPull();await cloudPush();render();}
+function toggleAuto(){cloudCfg.auto=cloudCfg.auto===false?true:false;persistCloud();if(cloudCfg.auto)cloudPull();render();}
+function logoutCloud(){if(!confirm('退出后本机仍保留数据，但不再自动同步到云端。确认退出？'))return;
+  cloudCfg={url:'',anonKey:'',auto:true,online:false,lastSync:'',cloudCount:null};persistCloud();render();}
 const num=v=>{const n=Number(v);return (v===''||v===null||v===undefined||Number.isNaN(n))?0:n;};
 const sum=a=>a.reduce((x,y)=>x+num(y),0);
 const r2=v=>Math.round(v*100)/100;
@@ -268,7 +314,7 @@ let draft=blankDraft();
 function go(t){save();CUR=t;try{history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo({top:0});}
 function render(){
   const M=model();
-  document.getElementById('hsub').textContent=`${S.info.start} – ${S.info.end}｜${num(S.info.days)} 天｜数据存本机`;
+  document.getElementById('hsub').textContent=`${S.info.start} – ${S.info.end}｜${num(S.info.days)} 天｜${cloudReady()?'本机 + 云端同步':'数据存本机'}`;
   document.getElementById('nav').innerHTML=TABS.map(t=>`<div class="t${t===CUR?' on':''}" onclick="go('${t}')">${t}</div>`).join('');
   const v=document.getElementById('view');
   if(CUR==='总表')v.innerHTML=home(M);
@@ -276,6 +322,7 @@ function render(){
   else if(CUR==='支出')v.innerHTML=expenseTab(M);
   else if(CUR==='每日')v.innerHTML=dailyTab(M);
   else if(CUR==='分成')v.innerHTML=shareTab(M);
+  else if(CUR==='同步')v.innerHTML=syncTab();
   else v.innerHTML=paramsTab(M);
 }
 function secBar(t){return `<div class="sec">${t}</div>`;}
@@ -464,6 +511,50 @@ function shareTab(M){
 }
 function pickDate(i){selDate=i;render();}
 
+/* ============ 账号与云同步 ============ */
+function syncTab(){
+  const ready=cloudReady(), online=ready&&cloudCfg.online===true;
+  const host=ready?hostOf(cloudCfg.url):'未配置服务器';
+  const localN=countRecords(S);
+  const cloudN=cloudCfg.cloudCount==null?'—':cloudCfg.cloudCount;
+  const badge=!ready?'warn':(online?'ok':'no');
+  const text=!ready?'未配置':(online?'已连接':'未连接');
+  return `
+  <div class="sync-head"><h2>账号与云同步</h2><span class="badge ${badge}">${text}</span></div>
+  <div class="card">
+    <div class="acct">
+      <div class="avatar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8FA6BC" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+      <div class="acct-main">
+        <div class="acct-name">${esc(host)}</div>
+        <span class="badge ${badge}">${text}</span>
+      </div>
+    </div>
+    <div class="stat2">
+      <div><div class="lab">云端记录</div><div class="val">${cloudN} 笔</div></div>
+      <div><div class="lab">本地记录</div><div class="val">${localN} 笔</div></div>
+    </div>
+    <div class="line"><span class="k">上次同步</span><span class="v">${cloudCfg.lastSync?fmtSync(cloudCfg.lastSync):'—'}</span></div>
+  </div>
+  <div class="card">
+    <div class="sec-title">云同步服务</div>
+    <div class="server-row"><span class="url">${esc(host)}</span><span class="badge ${badge}">${text}</span></div>
+    <div class="switch-row">
+      <div><b>自动同步</b><div class="mini">改动后自动上传，每 15 秒自动拉取</div></div>
+      <button class="switch ${cloudCfg.auto!==false?'on':''}" onclick="toggleAuto()"><span></span></button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="manualSync()">立即同步</button>
+      <button class="btn ghost" onclick="logoutCloud()">退出登录</button>
+    </div>
+    <details class="cfg">
+      <summary>连接配置（服务器地址 / anon 公钥）</summary>
+      ${field('项目地址 URL',inp('cloud.url',cloudCfg.url,'txt'))}
+      ${field('anon 公钥',inp('cloud.anonKey',cloudCfg.anonKey,'txt'))}
+    </details>
+  </div>
+  <div class="note-pink"><b>同步说明</b>本地数据与云端一致后，切换设备可自动恢复；以更新时间最晚的记录为准，后改的覆盖先改的。换设备前先在旧设备点一次「立即同步」。若长时间未连接，请检查网络与密钥配置；免费项目连续 7 天不访问会被暂停，每月打开一次即可。</div>`;
+}
+
 /* ============ 参数 ============ */
 function paramsTab(M){
   let basic=`<div class="card">
@@ -491,15 +582,9 @@ function paramsTab(M){
     `<div class="field"><label>${inp('sales.'+i+'.n',s.n,'txt')}</label>${sel('sales.'+i+'.mode',s.mode,['按天','按单','按比例','不计薪'])}</div>`).join('')}</div>`;
   let payers=`<div class="card">${S.payers.map((p,i)=>
     `<div class="field"><label>支付人 ${i+1}</label>${inp('payers.'+i,p,'txt')}</div>`).join('')}</div>`;
-  const cloud=`<div class="card">
-    ${field('项目地址 URL',inp('cloud.url',cloudCfg.url,'txt'))}
-    ${field('anon 公钥',inp('cloud.anonKey',cloudCfg.anonKey,'txt'))}
-    <div class="note">填好后自动双向同步，多设备打开同一份；密钥随页面下发，账本链接不要公开给无关人员。</div>
-  </div>`;
   return secBar('一、项目基本信息')+basic+secBar('二、分成与计提标准')+rates+
     secBar('三、负责人分成占比（%）')+owners+secBar('四、摄影师名单')+photos+
     secBar('五、销售名单')+sales+secBar('六、支付人名单')+payers+
-    secBar('七、云端同步（Supabase）')+cloud+
     `<div class="bar"><button class="btn ghost block" onclick="resetAll()">恢复初始数据</button></div>`;
 }
 function resetAll(){if(confirm('恢复为初始空白模板？当前填写内容会清空。')){S=initial();save();render();}}
@@ -526,7 +611,7 @@ document.addEventListener('change',e=>{
   if(!k)return;
   if(k.startsWith('pct.')) {setP(S,'rates.'+k.split('.')[1],num(el.value)/100);save();render();return;}
   if(k.startsWith('pctOwner.')) {setP(S,'owners.'+k.split('.')[1]+'.p',num(el.value)/100);save();render();return;}
-  if(k.startsWith('cloud.')){const f=k.split('.')[1];cloudCfg[f]=el.value;localStorage.setItem(LS_CLOUD,JSON.stringify(cloudCfg));setCloudStatus(cloudReady()?'云端已连接':'云端未配置');cloudPull();return;}
+  if(k.startsWith('cloud.')){const f=k.split('.')[1];cloudCfg[f]=el.value;persistCloud();setCloudStatus(cloudReady()?'云端已连接':'云端未配置');cloudPull();return;}
   if(k.startsWith('draft.')) {const f=k.split('.')[1];draft[f]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value;render();return;}
   let v=el.value;
   if(el.type==='number')v=v===''?null:Number(v);
@@ -550,7 +635,7 @@ function importData(inp){
 }
 render();
 cloudPull();
-setInterval(cloudPull,15000);
+setInterval(()=>{if(cloudCfg.auto!==false)cloudPull();},15000);
 window.addEventListener('beforeunload',saveNow);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow();else cloudPull();});
 </script>
