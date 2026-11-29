@@ -2,673 +2,498 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>广州国际灯光节 · 旅拍项目收支总表</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3B5D">
+<title>灯光节旅拍账本 · 手机版</title>
 <style>
-:root{
-  --navy:#0F3B5D; --blue:#3288B9; --total:#CFE3F1; --grey:#808080;
-  --bord:#DCE3EC; --inblue:#0000FF; --ink:#000000;
+:root{--navy:#0F3B5D;--blue:#3288B9;--total:#CFE3F1;--grey:#7b8794;--bord:#DCE3EC;--inblue:#0000FF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#EFF3F7;color:#16222e;
+  font-family:"等线","DengXian","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.app{max-width:760px;margin:0 auto;padding:0 12px 90px}
+header{padding:10px 0 0}
+.h1{background:var(--navy);color:#fff;border-radius:10px;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.35}
+.h1 small{display:block;font-size:11.5px;font-weight:400;opacity:.85;margin-top:4px;font-style:italic}
+nav{position:sticky;top:0;z-index:20;background:#EFF3F7;display:flex;gap:6px;overflow-x:auto;padding:8px 0 6px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .t{flex:0 0 auto;padding:7px 13px;border-radius:16px;background:#fff;border:1px solid var(--bord);
+  font-size:13px;color:#3c4b5c;white-space:nowrap}
+nav .t.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.sec{font-size:13px;font-weight:700;color:#fff;background:var(--navy);padding:8px 12px;border-radius:8px;margin:16px 0 8px}
+.card{background:#fff;border-radius:12px;padding:12px;margin:8px 0;box-shadow:0 1px 5px rgba(15,59,93,.07)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #E6EDF5}
+.kpi .lab{font-size:12px;color:var(--grey)}
+.kpi .val{font-size:19px;font-weight:700;color:var(--navy);margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi.neg .val{color:#c0392b}
+.kpi .sub{font-size:11px;color:#93a2b2;margin-top:2px}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px dashed #E9EFF6}
+.field:last-child{border-bottom:none}
+.field label{font-size:13.5px;color:#4c5d6e;flex:1}
+.field label .tiny{display:block;font-size:11px;color:#9aa9b8;margin-top:2px}
+.field .hint{font-size:11px;color:#9aa9b8;flex:1;line-height:1.4}
+input,select{font:inherit;font-size:15px;color:var(--inblue);font-weight:600;border:1px solid #D5E2EE;
+  background:#FFFCF0;border-radius:8px;padding:7px 9px;outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--blue);background:#fff}
+.field input[type=number]{width:122px;text-align:right}
+.field input.txt{width:58%}
+.moneyR{font-weight:700;font-variant-numeric:tabular-nums}
+.tot{background:var(--total);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;
+  font-weight:700;margin-top:8px;font-size:14.5px}
+.tot.big{background:var(--navy);color:#fff;font-size:16px}
+.list{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px rgba(15,59,93,.07)}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid #EEF3F8;font-size:13.5px}
+.row:last-child{border-bottom:none}
+.row .d{width:76px;color:#5a6b7d;font-size:12.5px}
+.row .g{flex:1;color:#8b98a6;font-size:12px}
+.row .v{font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:6px 12px;border-radius:14px;background:#fff;border:1px solid var(--bord);font-size:12.5px;color:#55677a}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:10px;
+  padding:11px 16px;font-size:14.5px;font-weight:600;background:var(--blue);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid #CBD9E6}
+.btn.warn{background:#c0392b}
+.btn.block{width:100%}
+.bar{display:flex;gap:8px;margin:10px 0}
+.tagin{font-size:11px;color:#fff;background:var(--blue);border-radius:10px;padding:2px 8px;margin-left:6px}
+.tagout{font-size:11px;color:#fff;background:#c0392b;border-radius:10px;padding:2px 8px;margin-left:6px}
+.note{font-size:12px;color:var(--grey);line-height:1.7;padding:6px 4px}
+.line{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px dashed #E9EFF6;font-size:13.5px}
+.line:last-child{border-bottom:none}
+.line .k{color:#4c5d6e}
+.line .v{font-weight:700;font-variant-numeric:tabular-nums}
+.del{border:none;background:none;color:#c0392b;font-size:13px;padding:6px 4px}
+.grp{background:#fff;border-radius:12px;margin:8px 0;box-shadow:0 1px 5px rgba(15,59,93,.07);overflow:hidden}
+.grp summary{padding:12px;font-size:13.5px;color:#3c4b5c;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.grp summary::-webkit-details-marker{display:none}
+.grp[open] summary{border-bottom:1px solid #EEF3F8}
+.mini{font-size:12px;color:var(--grey)}
+.footer{position:fixed;left:0;right:0;bottom:0;background:rgba(239,243,247,.96);backdrop-filter:blur(6px);
+  border-top:1px solid #DFE7F0;padding:8px 12px;display:flex;gap:8px;max-width:760px;margin:0 auto}
+.footer .btn{flex:1}
+
+.exp-head{display:flex;align-items:center;gap:10px;cursor:pointer;padding:2px 0}
+.exp-head .d{width:38px;font-size:12px;color:#8b98a6}
+.exp-head .g{flex:1;min-width:0}
+.exp-head .v{font-weight:700;font-variant-numeric:tabular-nums}
+.chev{width:24px;text-align:center;color:var(--blue);font-size:18px;font-weight:700}
+.tag{display:inline-block;font-size:10px;border-radius:8px;padding:1px 7px;margin-left:4px}
+.tag.ok{background:#E6F4EA;color:#1E8E3E}
+.tag.warn{background:#FDECEA;color:#C0392B}
+.exp-body{margin-top:8px;border-top:1px dashed #E7EDF4;padding-top:4px}
+.dshare{width:80px;text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.field.inline3{gap:8px}
+.field.inline3 input{width:92px}
+.card.draft{border:1.5px solid var(--blue);background:#F7FBFE}
+
+@media(min-width:900px){
+  .app{max-width:960px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .h1{font-size:19px}
 }
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#EEF2F6;color:#000;
-  font-family:"等线","DengXian","Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
-.wrap{max-width:1360px;margin:0 auto;padding:18px 20px 40px}
-.titlebar{background:var(--navy);color:#fff;padding:12px 16px;border-radius:3px;
-  font-size:22px;font-weight:700;letter-spacing:.5px}
-.subbar{color:var(--grey);font-style:italic;font-size:12.5px;line-height:1.7;padding:8px 16px 2px}
-.toolbar{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin:10px 0 6px}
-.btn{border:1px solid var(--blue);background:#fff;color:var(--navy);font-size:12.5px;
-  padding:6px 14px;border-radius:4px;cursor:pointer}
-.btn:hover{background:#F2F8FC}
-.tip{color:var(--grey);font-size:12px;font-style:italic;margin-right:auto}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px;position:sticky;top:0;z-index:9;
-  background:#EEF2F6;padding:8px 0}
-.tab{padding:7px 16px;border:1px solid var(--bord);border-radius:4px 4px 0 0;background:#fff;
-  font-size:13.5px;cursor:pointer;color:#33475b}
-.tab.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
-.panel{background:#fff;border:1px solid #E3E9F0;border-radius:4px;padding:16px 18px 22px;
-  box-shadow:0 2px 10px rgba(15,59,93,.05)}
-.panehead{background:var(--navy);color:#fff;font-size:17px;font-weight:700;padding:10px 12px;letter-spacing:.5px}
-.panetip{color:var(--grey);font-style:italic;font-size:12px;line-height:1.7;padding:7px 12px 2px}
-.sec{background:var(--navy);color:#fff;font-size:14px;font-weight:700;padding:7px 12px;margin:18px 0 0}
-.sec:first-child{margin-top:0}
-table{border-collapse:collapse;width:100%;table-layout:fixed}
-th{background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;padding:7px 8px;
-  border:1px solid #2f7fad;text-align:center;line-height:1.35;vertical-align:middle}
-table{background:#fff}
-td{border:1px solid var(--bord);padding:5px 8px;font-size:13px;vertical-align:middle}
-td.l{text-align:left} td.c{text-align:center} td.r{text-align:right}
-td.name{font-size:14px}
-td.note{color:var(--grey);font-style:italic;font-size:11.5px}
-td.mono{font-variant-numeric:tabular-nums}
-tr.tot td{background:var(--total);font-weight:700;border-bottom:2px solid var(--navy)}
-tr.grand td{background:var(--total);font-weight:700;border-bottom:2px solid var(--navy)}
-tr.factor td{background:#F2F5F8;color:var(--grey);font-size:11.5px;font-style:italic;padding:4px 8px}
-td input,td select{background:#FFFCF0}
-td input{width:100%;height:22px;line-height:22px;border:none;outline:none;background:transparent;font:inherit;color:var(--inblue);
-  font-weight:700;text-align:right;padding:0 2px}
-td input.ctr{text-align:center}
-td input.txt{text-align:left;font-weight:600}
-td input:focus{background:#FFF9DB}
-td input::placeholder{color:#c9d2dc;font-weight:400}
-select{width:100%;height:22px;border:none;outline:none;background:transparent;font:inherit;color:var(--inblue);
-  font-weight:700;text-align:center;cursor:pointer}
-.note-line{color:var(--grey);font-style:italic;font-size:12px;line-height:1.75;padding:9px 12px 0}
-.daytag{font-size:11.5px;color:var(--grey);font-style:italic}
-.plusbar{margin-top:8px;display:flex;gap:8px;justify-content:flex-end}
-h3.sub{font-size:13px;color:#33475b;margin:14px 0 6px}
-@media print{
-  body{background:#fff}
-  .toolbar,.tabs,.tip,.plusbar{display:none!important}
-  .wrap{max-width:none;padding:0}
-  .panel{border:none;box-shadow:none;padding:0}
-  .tabpane{page-break-after:always}
-  td input,td select{background:#fff}
-}
+@media print{.footer,nav{display:none}body{background:#fff}.card,.list,.grp{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="titlebar" id="hdrTitle">广州国际灯光节 · 旅拍项目收支总表</div>
-  <div class="subbar" id="hdrSub"></div>
-  <div class="toolbar">
-    <span class="tip">浅底蓝字 = 可填写；汇总、分成、工资全部自动重算；改动自动保存在本机浏览器。</span>
-    <button class="btn" onclick="window.print()">打印当前页</button>
-    <button class="btn" onclick="resetAll()">恢复初始数据</button>
-  </div>
-  <div class="tabs" id="tabs"></div>
-  <div class="panel"><div id="view"></div></div>
+<div class="app">
+<header>
+  <div class="h1" id="h1">广州国际灯光节 · 旅拍项目收支总表<small id="hsub"></small></div>
+  <nav id="nav"></nav>
+</header>
+<main id="view"></main>
+</div>
+<div class="footer">
+  <button class="btn ghost" onclick="exportData()">导出备份</button>
+  <button class="btn ghost" onclick="document.getElementById('imp').click()">导入</button>
+  <input type="file" id="imp" accept=".json" style="display:none" onchange="importData(this)">
 </div>
 
 <script>
-/* ===================== 基础常量 ===================== */
-const DATES = ['2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09',
-               '2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
-const DAYC = ['#DCEAF7','#DCEFE1','#FBEAD0','#EBE0F6','#D8EFF0','#F7DEDE',
-              '#E5EDCF','#DFE1F3','#F0E2D7','#DAEDE4','#E9DFEF'];
-const DAYNOTE = ['周五　·　开节首日','周六','周日','周一','周二','周三','周四','周五','周六','周日','周一　·　闭幕收官'];
-const TABS = ['项目总表','收入明细','支出明细','每日汇总','外部分成','参数设置'];
+/* ============ 常量与初始数据 ============ */
+const DATES=['2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
+const DAYNOTE=['周五 · 开节首日','周六','周日','周一','周二','周三','周四','周五','周六','周日','周一 · 闭幕收官'];
+const TABS=['总表','收入','支出','每日','分成','参数'];
+const TKEY={'总表':'home','收入':'income','支出':'expense','每日':'daily','分成':'share','参数':'params'};
 
-/* ===================== 初始数据 ===================== */
 function initial(){
-  return {
-    info:{name:'广州国际灯光节 · 旅拍项目', partner:'广州国际灯光节组委会',
-          start:'2026-12-04', end:'2026-12-14', days:11, currency:'人民币（CNY）',
-          photoPosts:8, salesPosts:4},
-    rates:{organizer:0.2, photoPrice:7.5, salePerOrder:0, saleRate:0,
-           targetMargin:0.15, targetRevenue:100000},
-    owners:[
-      {n:'许三多', p:0.4, d:'项目总负责人，统筹与主办方对接'},
-      {n:'米奇',  p:0.4, d:'项目总负责人，现场执行与拍摄排班，兼销售'},
-      {n:'欢欢',  p:0.2, d:'负责人，客资与渠道对接'}
-    ],
-    units:[
-      {n:'摄影助理日薪', v:300, u:'元/人次', d:'支出明细「人员工资」登记取数依据'},
-      {n:'化妆造型师日薪', v:500, u:'元/人次', d:'同上'},
-      {n:'后期修图单价', v:30, u:'元/单', d:'按实际交付单数结算'},
-      {n:'现场统筹日薪', v:400, u:'元/天', d:'11 天全程现场协调与撤场'}
-    ],
-    sales:[
-      {n:'米奇',   mode:'不计薪', wage:null, d:'负责人兼销售，只统计销售额'},
-      {n:'安娜',   mode:'按天',  wage:null, d:'原负责人转普通销售，日薪待填'},
-      {n:'兼职销售1', mode:'按天', wage:null, d:'兼职销售，姓名与日薪待填'},
-      {n:'兼职销售2', mode:'按天', wage:null, d:'兼职销售，姓名与日薪待填'}
-    ],
-    photos:[
-      {n:'许三多', flag:'否', d:'负责人分红，不计摄影工资'},
-      {n:'欢欢',   flag:'否', d:'负责人分红，不计摄影工资'},
-      {n:'陈子墨', flag:'是', d:'主题大片为主，客单价最高'},
-      {n:'李思远', flag:'是', d:'情侣跟拍为主'},
-      {n:'王雨桐', flag:'是', d:'家庭 / 闺蜜套装为主'},
-      {n:'赵启明', flag:'是', d:'含商业跟拍，收入第一'},
-      {n:'周乐言', flag:'是', d:'单人快拍为主'},
-      {n:'林嘉树', flag:'是', d:'套餐结构均衡'}
-    ],
+  return{
+    info:{name:'广州国际灯光节 · 旅拍项目',partner:'广州国际灯光节组委会',start:'2026-12-04',end:'2026-12-14',days:11,currency:'人民币（CNY）'},
+    rates:{organizer:.2,photoPrice:7.5,salePerOrder:0,saleRate:0,targetMargin:.15,targetRevenue:100000},
+    owners:[{n:'许三多',p:.4,d:'统筹与主办方对接'},{n:'米奇',p:.4,d:'现场执行与拍摄排班'},{n:'欢欢',p:.2,d:'客资与渠道对接'}],
+    units:[{n:'摄影助理日薪',v:300,u:'元/人次'},{n:'化妆造型师日薪',v:500,u:'元/人次'},{n:'后期修图单价',v:30,u:'元/单'},{n:'现场统筹日薪',v:400,u:'元/天'}],
+    sales:[{n:'米奇',mode:'不计薪',wage:null,d:'只统计成交额'},{n:'安娜',mode:'按天',wage:null,d:'转普通销售，日薪待填'},{n:'兼职销售1',mode:'按天',wage:null,d:'姓名与日薪待填'},{n:'兼职销售2',mode:'按天',wage:null,d:'姓名与日薪待填'}],
+    photos:[{n:'许三多',flag:'否',d:'负责人，不计摄影工资'},{n:'欢欢',flag:'否',d:'负责人，不计摄影工资'},
+      {n:'陈子墨',flag:'是',d:'主题大片为主'},{n:'李思远',flag:'是',d:'情侣跟拍为主'},{n:'王雨桐',flag:'是',d:'家庭/闺蜜套装'},
+      {n:'赵启明',flag:'是',d:'含商业跟拍'},{n:'周乐言',flag:'是',d:'单人快拍为主'},{n:'林嘉树',flag:'是',d:'套餐结构均衡'}],
     payers:['三多','米奇','','','',''],
-    income:DATES.map(()=>({amt:null,orders:null,pay:'收钱吧',note:''})),
+    income:DATES.map(()=>({amt:null,orders:null,pay:'收钱吧'})),
     qty:DATES.map(()=>Array(8).fill(null)),
-    saleData:[
-      {days:null, orders:null, unit:null, amount:null, rate:null},
-      {days:null, orders:null, unit:null, amount:null, rate:null},
-      {days:null, orders:null, unit:null, amount:null, rate:null},
-      {days:null, orders:null, unit:null, amount:null, rate:null}
-    ],
+    saleData:[0,1,2,3].map(()=>({days:null,orders:null,unit:null,amount:null,rate:null})),
     manual:[
-      {d:'2026.11.12',cat:'杂项',subj:'合同快递费用',vendor:'快递',qty:1,amt:12,payer:'三多',status:'已付',note:''},
-      {d:'2026.11.13',cat:'道具',subj:'摊位帐篷',vendor:'帐篷',qty:1,amt:268,payer:'三多',status:'已付',note:''},
-      {d:'2026.11.19',cat:'道具',subj:'串灯',vendor:'',qty:1,amt:18.89,payer:'三多',status:'',note:''},
-      {d:'2026.11.19',cat:'道具',subj:'麻绳+打印照片+夹子',vendor:'',qty:3,amt:26.45,payer:'三多',status:'',note:''},
-      {d:'2026.11.19',cat:'道具',subj:'拍照头戴发夹',vendor:'',qty:3,amt:12.03,payer:'三多',status:'',note:''},
-      {d:'2026.11.19',cat:'设备',subj:'摄影马甲',vendor:'',qty:5,amt:120.05,payer:'三多',status:'',note:''},
-      {d:'2026.11.19',cat:'设备',subj:'胶带+绑带+固定器+双面胶',vendor:'',qty:null,amt:33.76,payer:'三多',status:'',note:''},
-      {d:'2026.11.19',cat:'道具',subj:'灯光节收款码牌',vendor:'',qty:null,amt:40,payer:'三多',status:'',note:''},
-      {d:'2026.11.26',cat:'道具',subj:'摄影马甲',vendor:'',qty:5,amt:132.05,payer:'',status:'',note:''},
-      {d:'2026.11.26',cat:'道具',subj:'拍照头戴发夹',vendor:'',qty:4,amt:21.62,payer:'',status:'',note:''}
+      {d:'2026.11.12',cat:'杂项',subj:'合同快递费用',vendor:'快递',qty:1,amt:12,payer:'三多',status:'已付'},
+      {d:'2026.11.13',cat:'道具',subj:'摊位帐篷',vendor:'帐篷',qty:1,amt:268,payer:'三多',status:'已付'},
+      {d:'2026.11.19',cat:'道具',subj:'串灯',vendor:'',qty:1,amt:18.89,payer:'三多',status:''},
+      {d:'2026.11.19',cat:'道具',subj:'麻绳+打印照片+夹子',vendor:'',qty:3,amt:26.45,payer:'三多',status:''},
+      {d:'2026.11.19',cat:'道具',subj:'拍照头戴发夹',vendor:'',qty:3,amt:12.03,payer:'三多',status:''},
+      {d:'2026.11.19',cat:'设备',subj:'摄影马甲',vendor:'',qty:5,amt:120.05,payer:'三多',status:''},
+      {d:'2026.11.19',cat:'设备',subj:'胶带+绑带+固定器+双面胶',vendor:'',qty:null,amt:33.76,payer:'三多',status:''},
+      {d:'2026.11.19',cat:'道具',subj:'灯光节收款码牌',vendor:'',qty:null,amt:40,payer:'三多',status:''},
+      {d:'2026.11.26',cat:'道具',subj:'摄影马甲',vendor:'',qty:5,amt:132.05,payer:'',status:''},
+      {d:'2026.11.26',cat:'道具',subj:'拍照头戴发夹',vendor:'',qty:4,amt:21.62,payer:'',status:''}
     ],
-    blanks:Array.from({length:20},()=>({d:'',cat:'',subj:'',vendor:'',qty:null,amt:null,payer:'',status:'',note:''}))
+    blanks:[]
   };
 }
-let S = initial();
-try{const raw=localStorage.getItem('gz-lightfest-ledger'); if(raw){S=Object.assign(initial(),JSON.parse(raw));}}catch(e){}
-function save(){try{localStorage.setItem('gz-lightfest-ledger',JSON.stringify(S));}catch(e){}}
-function resetAll(){ if(confirm('恢复为初始空白模板？当前填写的内容会清空。')){S=initial();save();render();} }
-
-/* ===================== 工具 ===================== */
-const num = v => (v===''||v===null||v===undefined||isNaN(Number(v)))?0:Number(v);
-const sum = a => a.reduce((x,y)=>x+num(y),0);
-const r2 = v => Math.round(v*100)/100;
-function fm(v){ if(!isFinite(v)||Math.abs(v)<0.005) return '-';
-  return (v<0?'-¥':'¥')+Math.abs(v).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-function pc(v){ if(!isFinite(v)) return '-'; return (v*100).toFixed(1)+'%'; }
-function cnt(v){ return isFinite(v)?Math.round(v).toLocaleString('zh-CN'):'-'; }
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function setPath(obj,path,val){const ks=path.split('.');let o=obj;for(let i=0;i<ks.length-1;i++){o=o[ks[i]];}o[ks[ks.length-1]]=val;}
-function getPath(obj,path){return path.split('.').reduce((o,k)=>o?o[k]:undefined,obj);}
+let S=initial();
+try{const raw=localStorage.getItem('gz-lightfest-mobile');if(raw)S=Object.assign(initial(),JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem('gz-lightfest-mobile',JSON.stringify(S));}catch(e){}}
+const num=v=>{const n=Number(v);return (v===''||v===null||v===undefined||Number.isNaN(n))?0:n;};
+const sum=a=>a.reduce((x,y)=>x+num(y),0);
+const r2=v=>Math.round(v*100)/100;
+function fm(v){if(!isFinite(v)||Math.abs(v)<.005)return '-';return (v<0?'-¥':'¥')+Math.abs(v).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmz(v){if(!isFinite(v))v=0;return (v<0?'-¥':'¥')+Math.abs(v).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pc(v){return isFinite(v)?(v*100).toFixed(1)+'%':'-';}
+function cnt(v){return isFinite(v)?Math.round(v).toLocaleString('zh-CN'):'-';}
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function setP(o,k,v){const ks=k.split('.');let t=o;for(let i=0;i<ks.length-1;i++)t=t[ks[i]];t[ks[ks.length-1]]=v;}
+function inpN(k,v){return `<input type="number" inputmode="decimal" step="0.01" data-k="${k}" value="${v===null||v===undefined||v===''?'':v}">`;}
 function inp(k,v,cls){return `<input class="${cls||''}" data-k="${k}" value="${v===null||v===undefined?'':esc(v)}">`;}
-function inpN(k,v){return `<input type="number" step="0.01" data-k="${k}" value="${v===null||v===undefined||v===''?'':v}">`;}
-function pctInp(k,v){const x=num(v)*100;return `<input type="number" step="0.1" data-k="${k}" data-scale="0.01" value="${Number(x.toFixed(2))}">`;}
-function inpL(k,v,listId,cls){return `<input class="${cls||''}" data-k="${k}" value="${esc(v==null?'':v)}" list="${listId}">`;}
-function sel(k,v,opts){return `<select data-k="${k}">${opts.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;}
+function sel(k,v,opts){return `<select data-k="${k}">${opts.map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${o||'（不选）'}</option>`).join('')}</select>`;}
+function field(lab,ctrl,hint){return `<div class="field"><label>${lab}${hint?`<span class="tiny">${hint}</span>`:''}</label>${ctrl}</div>`;}
 
-/* ===================== 计算模型 ===================== */
+/* ============ 计算 ============ */
 function model(){
-  const price = S.rates.photoPrice, org = S.rates.organizer;
-  const incomeTotal = r2(sum(S.income.map(x=>x.amt)));
-  const ordersTotal = sum(S.income.map(x=>x.orders));
-
-  const photos = S.photos.map((p,i)=>{
-    const arr = S.qty.map(row=>num(row[i]));
-    const days = arr.filter(x=>x>0).length;
-    const qty = sum(arr);
-    const share = p.flag==='否' ? 0 : r2(qty*price);
-    return {n:p.n, flag:p.flag, note:p.d, days, qty, share, coef:p.flag==='否'?0:1};
+  const price=num(S.rates.photoPrice),org=num(S.rates.organizer);
+  const incomeTotal=r2(sum(S.income.map(x=>x.amt)));
+  const ordersTotal=sum(S.income.map(x=>x.orders));
+  const photos=S.photos.map((p,i)=>{
+    const arr=S.qty.map(r=>num(r[i]));
+    const days=arr.filter(x=>x>0).length,qty=sum(arr);
+    const share=p.flag==='否'?0:r2(qty*price);
+    return {n:p.n,flag:p.flag,note:p.d,days,qty,share,coef:p.flag==='否'?0:1};
   });
-  const photoQtyTotal = sum(photos.map(p=>p.qty));
-  const photoShareTotal = r2(sum(photos.map(p=>p.share)));
-
-  const daily = DATES.map((d,i)=>{
-    const row = S.qty[i].map((v,j)=>({q:num(v), coef:photos[j].coef}));
-    const qtyRaw = sum(row.map(x=>x.q));
-    const qtyPaid = r2(sum(row.map(x=>x.q*x.coef)));
-    const share = r2(qtyPaid*price);
-    const amt = r2(num(S.income[i].amt));
-    const orders = num(S.income[i].orders);
-    return {date:d, qtyRaw, qtyPaid, share, amt, orders};
+  const qtyTotal=sum(photos.map(p=>p.qty)), shareTotal=r2(sum(photos.map(p=>p.share)));
+  const daily=DATES.map((d,i)=>{
+    const row=S.qty[i].map((v,j)=>({q:num(v),c:photos[j].coef}));
+    return {date:d,amt:r2(num(S.income[i].amt)),orders:num(S.income[i].orders),
+      qty:sum(row.map(x=>x.q)),share:r2(sum(row.map(x=>x.q*x.c))*price)};
   });
-  let cum=0;
-  daily.forEach(d=>{cum=r2(cum+d.amt); d.cum=cum;});
-
-  const sales = S.sales.map((s,i)=>{
-    const sd = S.saleData[i]||{};
-    let wage=0;
-    if(s.mode==='按天') wage=r2(num(sd.days)*num(s.wage));
-    else if(s.mode==='按单') wage=r2(num(sd.orders)*num(sd.unit));
-    else if(s.mode==='按比例') wage=r2(num(sd.amount)*num(sd.rate));
-    return {...s, days:sd.days, orders:sd.orders, unit:sd.unit, amount:sd.amount, rate:sd.rate, wage};
-  });
-
-  const organizerAmt = r2(incomeTotal*org);
-
-  const exp = [];
-  photos.forEach((p,i)=>exp.push({no:i+1, cat:'人员工资', subj:`摄影师分成-${p.n}`,
-      vendor:'摄影工作室（内部）', qty:1, amt:p.share, payer:'', status:'', note:'负责人分红，不计摄影工资'===p.note?p.note:'按张计提，单价见参数设置', auto:true}));
-  exp.push({no:9, cat:'主办方收入分成', subj:'主办方分成计提（20%）', vendor:'广州国际灯光节组委会',
-      qty:1, amt:organizerAmt, payer:'', status:'未付', note:'按实收 20% 计提', auto:true});
-  sales.forEach((s,i)=>exp.push({no:10+i, cat:'人员工资', subj:`销售工资-${s.n}`,
-      vendor:'销售岗位（内部）', qty:1, amt:s.wage, payer:'', status:'',
-      note:s.mode==='不计薪'?'不计薪，只统计成交额':'应发取「外部分成」第三节，计薪方式见参数设置', auto:true}));
-  S.manual.forEach((m,i)=>exp.push({no:14+i, cat:m.cat, subj:m.subj, vendor:m.vendor,
-      qty:m.qty, amt:r2(num(m.amt)), payer:m.payer, status:m.status, note:m.note, auto:false, idx:i}));
-
-  S.blanks.forEach((b,i)=>exp.push({no:14+S.manual.length+i, cat:b.cat, subj:b.subj, vendor:b.vendor,
-      qty:b.qty, amt:r2(num(b.amt)), payer:b.payer, status:b.status, note:b.note, auto:false, bidx:i}));
-
-  const expTotal = r2(sum(exp.map(e=>e.amt)));
-  const unpaid = r2(sum(exp.filter(e=>e.status==='未付').map(e=>e.amt)));
-  const payerNames = S.payers.map(p=>p).filter(p=>p!=='');
-  const payers = payerNames.map(n=>{
-    const rows = exp.filter(e=>e.payer===n);
-    const due = r2(sum(rows.map(e=>e.amt)));
-    const paid = r2(sum(rows.filter(e=>e.status==='已付').map(e=>e.amt)));
-    return {n, due, paid, left:r2(due-paid), ratio: due>0?paid/due:0};
-  });
-  const assigned = r2(sum(payers.map(p=>p.due)));
-  const unassigned = r2(expTotal-assigned);
-
-  const gross = r2(incomeTotal-expTotal);
-  const margin = incomeTotal>0?gross/incomeTotal:0;
-  const avgTicket = ordersTotal>0?incomeTotal/ordersTotal:0;
-  const perDay = incomeTotal/num(S.info.days||11);
-  const grossPerOrder = ordersTotal>0?gross/ordersTotal:0;
-
-  const kpi = [
-    {n:'实收收入合计（元）', v:incomeTotal, f:fm, d:'收入明细 B 列合计（每天填当日实收总额）'},
-    {n:'支出合计（元）', v:expTotal, f:fm, d:'支出明细 G 列合计，含外部分成、主办方分成与销售工资的自动计提'},
-    {n:'项目毛利（可分配，元）', v:gross, f:fm, d:'实收收入 − 支出合计，供三位负责人分配'},
-    {n:'毛利率', v:margin, f:pc, d:'项目毛利 ÷ 实收收入'},
-    {n:'订单总数（单）', v:ordersTotal, f:cnt, d:'收入明细 C 列合计（每天填当日订单数）'},
-    {n:'客单价（元/单）', v:avgTicket, f:fm, d:'实收收入 ÷ 订单总数'},
-    {n:'日均收入（元/天）', v:perDay, f:fm, d:'实收收入 ÷ 项目天数（12-04 至 12-14，共 11 天）'},
-    {n:'单均毛利（元/单）', v:grossPerOrder, f:fm, d:'项目毛利 ÷ 订单总数'},
-    {n:'待付支出（元）', v:unpaid, f:fm, d:'支付状态为「未付」的支出金额'},
-    {n:'目标毛利率达成率', v:(margin/num(S.rates.targetMargin)||0), f:pc, d:'实际毛利率 ÷ 目标毛利率（参数设置 B20）'},
-    {n:'目标收入完成率', v:(incomeTotal/num(S.rates.targetRevenue)||0), f:pc, d:'实收收入 ÷ 目标收入（参数设置 B21）'}
-  ];
-
-  const CATS = ['道具','设备','人员工资','主办方收入分成','杂项'];
-  const CATD = {'道具':'灯光装置、服装、花艺、耗材等一次性投入',
-                '设备':'机身 / 镜头 / 补光 / 存储 / 运输保险',
-                '人员工资':'8 位摄影师按张分成 + 4 位销售工资 + 助理、造型、后期、统筹',
-                '主办方收入分成':'按实收收入 20% 计提，支付广州国际灯光节组委会',
-                '杂项':'小额其他支出（车费、临时采买、打印等）'};
-  const byCat = CATS.map(c=>{
-    const rows = exp.filter(e=>e.cat===c && e.amt>0);
-    const amt = r2(sum(rows.map(e=>e.amt)));
-    return {c, count:rows.length, amt, pct: expTotal>0?amt/expTotal:0, inc: incomeTotal>0?amt/incomeTotal:0, d:CATD[c]};
-  });
-
-  const alloc = S.owners.map(o=>({n:o.n, p:num(o.p), amt:r2(gross*num(o.p)), d:o.d}));
-
-  return {incomeTotal, ordersTotal, photos, photoQtyTotal, photoShareTotal,
-          daily, sales, organizerAmt, exp, expTotal, unpaid, payers, unassigned,
-          gross, margin, avgTicket, perDay, grossPerOrder, kpi, byCat, alloc, price};
+  let cum=0;daily.forEach(d=>{cum=r2(cum+d.amt);d.cum=cum;});
+  const sales=S.sales.map((s,i)=>{const sd=S.saleData[i]||{};let wage=0;
+    if(s.mode==='按天')wage=r2(num(sd.days)*num(s.wage));
+    else if(s.mode==='按单')wage=r2(num(sd.orders)*num(sd.unit));
+    else if(s.mode==='按比例')wage=r2(num(sd.amount)*num(sd.rate));
+    return Object.assign({},s,{days:sd.days,orders:sd.orders,unit:sd.unit,amount:sd.amount,rate:sd.rate,wage});});
+  const orgAmt=r2(incomeTotal*org);
+  const exp=[];
+  photos.forEach((p,i)=>exp.push({no:i+1,cat:'人员工资',subj:'摄影师分成-'+p.n,vendor:'摄影工作室（内部）',
+    qty:1,amt:p.share,payer:'',status:'',note:p.share?'按张计提':'负责人分红，不计提',auto:true}));
+  exp.push({no:9,cat:'主办方收入分成',subj:'主办方分成（20%）',vendor:'灯光节组委会',qty:1,amt:orgAmt,payer:'',status:'未付',note:'按实收 20% 计提',auto:true});
+  sales.forEach((s,i)=>exp.push({no:10+i,cat:'人员工资',subj:'销售工资-'+s.n,vendor:'销售岗位（内部）',qty:1,amt:s.wage,payer:'',status:'',note:s.mode==='不计薪'?'不计薪':'按计薪方式自动计算',auto:true}));
+  S.manual.forEach((m,i)=>exp.push({no:14+i,cat:m.cat,subj:m.subj,vendor:m.vendor,qty:m.qty,amt:r2(num(m.amt)),payer:m.payer,status:m.status,note:'',auto:false,midx:i}));
+  S.blanks.forEach((b,i)=>{ if(b.subj||b.amt||b.cat) exp.push({no:14+S.manual.length+i,cat:b.cat,subj:b.subj,vendor:b.vendor,qty:b.qty,amt:r2(num(b.amt)),payer:b.payer,status:b.status,note:'',auto:false,bidx:i}); });
+  const expTotal=r2(sum(exp.map(e=>e.amt)));
+  const paidTotal=r2(sum(exp.filter(e=>e.status==='已付').map(e=>e.amt)));
+  const unpaid=r2(expTotal-paidTotal);
+  const payers=S.payers.filter(p=>p!=='').map(n=>{
+    const rows=exp.filter(e=>e.payer===n);
+    const due=r2(sum(rows.map(e=>e.amt))),paid=r2(sum(rows.filter(e=>e.status==='已付').map(e=>e.amt)));
+    return {n,due,paid,left:r2(due-paid),ratio:due>0?paid/due:0};});
+  const assigned=r2(sum(payers.map(p=>p.due)));
+  const gross=r2(incomeTotal-expTotal),margin=incomeTotal>0?gross/incomeTotal:0;
+  const avg=ordersTotal>0?incomeTotal/ordersTotal:0;
+  const CATS=['道具','设备','人员工资','主办方收入分成','杂项'];
+  const byCat=CATS.map(c=>{const rows=exp.filter(e=>e.cat===c&&e.amt>0);const amt=r2(sum(rows.map(e=>e.amt)));
+    return {c,count:rows.length,amt,pct:expTotal>0?amt/expTotal:0};});
+  return {incomeTotal,ordersTotal,photos,qtyTotal,shareTotal,daily,sales,orgAmt,exp,expTotal,unpaid,paidTotal,
+    payers,unassigned:r2(expTotal-assigned),gross,margin,avg,byCat,price,
+    perDay:incomeTotal/num(S.info.days||11),grossPerOrder:ordersTotal>0?gross/ordersTotal:0};
 }
 
-/* ===================== 渲染 ===================== */
-let CUR = (()=>{const h=decodeURIComponent(location.hash.slice(1));return TABS.includes(h)?h:'项目总表';})();
-
-function paneHead(t,tip){return '<div class="panehead">'+t+'</div>'+(tip?'<div class="panetip">'+tip+'</div>':'');}
-function headRow(cols){
-  return '<thead><tr>'+cols.map(c=>`<th${c.w?` style="width:${c.w}"`:''}>${c.t}</th>`).join('')+'</tr></thead>';
-}
-const secBar = t => `<div class="sec">${t}</div>`;
-
+/* ============ 渲染入口 ============ */
+let CUR=(()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'总表';})();
+let selDate=0;
+let expOpen=null;
+function blankDraft(){return {d:'',cat:'',subj:'',vendor:'',qty:null,amt:null,payer:'',status:''};}
+let draft=blankDraft();
+function go(t){save();CUR=t;try{history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo({top:0});}
 function render(){
-  const M = model();
-  document.getElementById('hdrSub').innerHTML =
-    `项目期间：${esc(S.info.start)} 至 ${esc(S.info.end)}（${num(S.info.days)} 天）　｜　币种：${esc(S.info.currency)}　｜　岗位：${num(S.info.photoPosts)} 摄影师 + ${num(S.info.salesPosts)} 销售　｜　数据来源：收入明细 / 支出明细 / 每日汇总 / 外部分成`;
-  document.getElementById('tabs').innerHTML = TABS.map(t=>
-    `<div class="tab${t===CUR?' on':''}" onclick="switchTab('${t}')">${t}</div>`).join('');
-  const view = document.getElementById('view');
-  let html='';
-  if(CUR==='项目总表') html=tabSummary(M);
-  else if(CUR==='收入明细') html=tabIncome(M);
-  else if(CUR==='支出明细') html=tabExpense(M);
-  else if(CUR==='每日汇总') html=tabDaily(M);
-  else if(CUR==='外部分成') html=tabShare(M);
-  else html=tabParams(M);
-  view.innerHTML = `<div class="tabpane">${html}</div>`;
+  const M=model();
+  document.getElementById('hsub').textContent=`${S.info.start} – ${S.info.end}｜${num(S.info.days)} 天｜数据存本机`;
+  document.getElementById('nav').innerHTML=TABS.map(t=>`<div class="t${t===CUR?' on':''}" onclick="go('${t}')">${t}</div>`).join('');
+  const v=document.getElementById('view');
+  if(CUR==='总表')v.innerHTML=home(M);
+  else if(CUR==='收入')v.innerHTML=incomeTab(M);
+  else if(CUR==='支出')v.innerHTML=expenseTab(M);
+  else if(CUR==='每日')v.innerHTML=dailyTab(M);
+  else if(CUR==='分成')v.innerHTML=shareTab(M);
+  else v.innerHTML=paramsTab(M);
 }
-function switchTab(t){CUR=t;try{history.replaceState(null,'','#'+encodeURIComponent(t));}catch(e){}render();window.scrollTo({top:0,behavior:'smooth'});}
+function secBar(t){return `<div class="sec">${t}</div>`;}
+function kpi(lab,val,cls,sub){return `<div class="kpi ${cls||''}"><div class="lab">${lab}</div><div class="val">${val}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`;}
 
-/* ---------- 项目总表 ---------- */
-function tabSummary(M){
-  // 一、KPI
-  let kpi = secBar('一、核心经营指标') +
-    '<table>'+headRow([{t:'经营指标',w:'26%'},{t:'数值',w:'14%'},{t:'口径 / 计算说明'}])+
-    '<tbody>'+M.kpi.map(k=>`<tr><td class="l">${k.n}</td><td class="r mono"><b>${k.f(k.v)}</b></td><td class="note">${k.d}</td></tr>`).join('')+'</tbody></table>';
+/* ============ 总表 ============ */
+function home(M){
+  let k=`<div class="kpis">
+    ${kpi('实收收入',fmz(M.incomeTotal))}
+    ${kpi('支出合计',fmz(M.expTotal))}
+    ${kpi('可分配毛利',fmz(M.gross),M.gross<0?'neg':'')}
+    ${kpi('毛利率',pc(M.margin))}
+    ${kpi('订单数',cnt(M.ordersTotal)+' 单')}
+    ${kpi('客单价',fm(M.avg))}
+    ${kpi('待付支出',fmz(M.unpaid))}
+    ${kpi('目标收入完成',pc(M.incomeTotal/num(S.rates.targetRevenue)))}
+  </div>`;
 
-  // 二、摄影师
-  let ph = secBar('二、摄影师产出与分成（8 个岗位）')+
-    '<table>'+headRow([{t:'摄影师',w:'13%'},{t:'拍摄天数',w:'9%'},{t:'拍摄张数（张）',w:'11%'},
-      {t:'分成单价（元/张）',w:'12%'},{t:'应发分成（元）',w:'12%'},{t:'占分成比',w:'9%'},{t:'备注'}])+
-    '<tbody>'+M.photos.map((p,i)=>{
-      const pct = M.photoShareTotal>0?p.share/M.photoShareTotal:0;
-      return `<tr><td class="name">${esc(p.n)}</td><td class="r mono">${cnt(p.days)}</td><td class="r mono">${cnt(p.qty)}</td>
-      <td class="r mono">${fm(M.price)}</td><td class="r mono">${fm(p.share)}</td><td class="r mono">${pc(pct)}</td>
-      <td class="note">${esc(p.note)}</td></tr>`;}).join('')+
-    `<tr class="tot"><td>合计</td><td class="c">—</td><td class="r mono">${cnt(M.photoQtyTotal)}</td>
-     <td class="r mono">${fm(M.price)}</td><td class="r mono">${fm(M.photoShareTotal)}</td>
-     <td class="r mono">${M.photoShareTotal>0?'100.0%':'0.0%'}</td><td>8 个摄影岗位（张数按平板计数）</td></tr></tbody></table>`;
+  let p=`<div class="list">${M.photos.map(x=>`<div class="row"><div class="d">${esc(x.n)}</div>
+    <div class="g">${x.flag==='否'?'不计提':cnt(x.qty)+' 张 · '+fm(M.price)+'/张'}</div>
+    <div class="v">${fm(x.share)}</div></div>`).join('')}
+    <div class="row" style="background:#F4F8FC"><div class="d">合计</div><div class="g">${cnt(M.qtyTotal)} 张</div><div class="v">${fm(M.shareTotal)}</div></div></div>`;
 
-  // 三、销售
-  let sa = secBar('三、销售业绩（按销售 · 4 个岗位）')+
-    '<table>'+headRow([{t:'销售',w:'13%'},{t:'跟单单数（单）',w:'12%'},{t:'成交金额（元）',w:'13%'},
-      {t:'占总收入比',w:'11%'},{t:'单均成交额（元）',w:'13%'},{t:'备注'}])+
-    '<tbody>'+M.sales.map(s=>{
-      const ratio = M.incomeTotal>0?num(s.amount)/M.incomeTotal:0;
-      const avg = num(s.orders)>0?num(s.amount)/num(s.orders):0;
-      return `<tr><td class="name">${esc(s.n)}</td><td class="r mono">${cnt(num(s.orders))}</td>
-      <td class="r mono">${fm(num(s.amount))}</td><td class="r mono">${pc(ratio)}</td>
-      <td class="r mono">${fm(avg)}</td><td class="note">${esc(s.mode)}　·　${esc(s.d)}</td></tr>`;}).join('')+
-    `<tr class="tot"><td>合计</td><td class="r mono">${cnt(sum(M.sales.map(x=>num(x.orders))))}</td>
-     <td class="r mono">${fm(sum(M.sales.map(x=>num(x.amount))))}</td>
-     <td class="r mono">${pc(M.incomeTotal>0?sum(M.sales.map(x=>num(x.amount)))/M.incomeTotal:0)}</td>
-     <td class="r mono">${fm(sum(M.sales.map(x=>num(x.amount)))/Math.max(1,sum(M.sales.map(x=>num(x.orders)))))}</td>
-     <td>4 个销售岗位（仅统计销售额，工资按参数设置计提）</td></tr></tbody></table>`;
+  let d=`<div class="list">${M.daily.map((x,i)=>`<div class="row"><div class="d">${x.date.slice(5)}</div>
+    <div class="g">${cnt(x.orders)} 单 · ${cnt(x.qty)} 张</div><div class="v">${fmz(x.amt)}</div></div>`).join('')}</div>`;
 
-  // 四、每日
-  let dl = secBar('四、每日收入与当日分成（11 天）')+
-    '<table>'+headRow([{t:'日期',w:'11%'},{t:'当日单数',w:'8%'},{t:'当日实收（元）',w:'11%'},
-      {t:'当日张数（张）',w:'10%'},{t:'当日分成（元）',w:'11%'},{t:'累计实收（元）',w:'11%'},
-      {t:'占全期比',w:'9%'},{t:'值班说明'}])+
-    '<tbody>'+M.daily.map((d,i)=>{
-      const pct = M.incomeTotal>0?d.amt/M.incomeTotal:0;
-      return `<tr style="background:${DAYC[i]}"><td>${d.date}</td><td class="r mono">${cnt(d.orders)}</td>
-      <td class="r mono">${fm(d.amt)}</td><td class="r mono">${cnt(d.qtyRaw)}</td>
-      <td class="r mono">${fm(d.share)}</td><td class="r mono">${fm(d.cum)}</td>
-      <td class="r mono">${pc(pct)}</td><td class="note">${DAYNOTE[i]}</td></tr>`;}).join('')+
-    `<tr class="tot"><td>合计</td><td class="r mono">${cnt(M.ordersTotal)}</td><td class="r mono">${fm(M.incomeTotal)}</td>
-     <td class="r mono">${cnt(sum(M.daily.map(d=>d.qtyRaw)))}</td>
-     <td class="r mono">${fm(sum(M.daily.map(d=>d.share)))}</td>
-     <td class="r mono">${fm(M.incomeTotal)}</td><td class="r mono">${M.incomeTotal>0?'100.0%':'0.0%'}</td>
-     <td>11 天全期</td></tr></tbody></table>`;
+  let c=`<div class="list">${M.byCat.map(x=>`<div class="row"><div class="d" style="width:96px">${x.c}</div>
+    <div class="g">${cnt(x.count)} 笔</div><div class="v">${fmz(x.amt)}</div></div>`).join('')}</div>`;
 
-  // 五、支出构成
-  let ec = secBar('五、支出构成（按类别）')+
-    '<table>'+headRow([{t:'支出类别',w:'13%'},{t:'笔数',w:'8%'},{t:'金额（元）',w:'13%'},
-      {t:'占支出比',w:'10%'},{t:'占收入比',w:'10%'},{t:'主要科目'}])+
-    '<tbody>'+M.byCat.map(r=>`<tr><td class="name">${r.c}</td><td class="r mono">${cnt(r.count)}</td>
-      <td class="r mono">${fm(r.amt)}</td><td class="r mono">${pc(r.pct)}</td><td class="r mono">${pc(r.inc)}</td>
-      <td class="note">${r.d}</td></tr>`).join('')+
-    `<tr class="tot"><td>合计</td><td class="r mono">${cnt(sum(M.byCat.map(x=>x.count)))}</td>
-     <td class="r mono">${fm(M.expTotal)}</td><td class="r mono">${M.expTotal>0?'100.0%':'0.0%'}</td>
-     <td class="r mono">${pc(M.incomeTotal>0?M.expTotal/M.incomeTotal:0)}</td><td>五类支出合计</td></tr></tbody></table>`;
+  let a=`<div class="list">${M.owners = S.owners.map(o=>({n:o.n,p:num(o.p),amt:r2(M.gross*num(o.p))})).map(o=>
+    `<div class="row"><div class="d">${esc(o.n)}</div><div class="g">${pc(o.p)}</div><div class="v">${fm(o.amt)}</div></div>`).join('')}</div>`;
 
-  // 六、毛利分配
-  let al = secBar('六、项目毛利分配（3 位负责人）')+
-    '<table>'+headRow([{t:'负责人',w:'13%'},{t:'分成占比',w:'10%'},{t:'分配金额（元）',w:'15%'},{t:'分工 / 备注'}])+
-    '<tbody>'+M.alloc.map(o=>`<tr><td class="name">${esc(o.n)}</td><td class="r mono">${pc(o.p)}</td>
-      <td class="r mono">${fm(o.amt)}</td><td class="note">${esc(o.d)}</td></tr>`).join('')+
-    `<tr class="tot"><td>合计</td><td class="r mono">${pc(sum(M.alloc.map(o=>o.p)))}</td>
-     <td class="r mono">${fm(sum(M.alloc.map(o=>o.amt)))}</td><td>毛利全额分配，分配后余额 0</td></tr></tbody></table>`;
-
-  // 七、说明
-  const NOTES = [
-    '1. 本表为空白核算模板：格式、公式、汇总与下拉全部保留，「收入明细」按天预置 11 行（每天一行，填当日收入与单数），「支出明细」预留 200 个项目行；填入数据后总表、每日汇总、分成全部自动计算。',
-    '2. 项目周期：2026-12-04 至 2026-12-14，共 11 天；「每日汇总」按天给出当日订单数、实收、张数与分成；收入按天、张数按人，分开登记。',
-    '3. 外部分成口径：分成 = 拍摄张数 × 7.5 元/张（参数设置 B17），张数在「外部分成」第二节按「日期 × 摄影师」填写，按人自动汇总；许三多、欢欢标记为「否」，不计摄影工资，只参与毛利分成；主办方收入分成 = 项目实收 × 20%（B16）。',
-    '4. 销售口径：共 4 个岗位——米奇（负责人兼销售，不计薪）、安娜（原负责人转普通销售，按天计薪）、兼职销售 1 / 2（按天计薪）；计薪方式与日薪在参数设置第五节，出勤天数 / 成交单数 / 成交额在「外部分成」第三节填写，应发工资自动进支出明细序号 10–13。',
-    '5. 负责人分配：安娜已退出合伙人，毛利按 许三多 40% / 米奇 40% / 欢欢 20% 分配（参数设置 B26:B28），不重复计支出。',
-    '6. 合计口径：全部汇总采用「序号 > 0」条件求和，明细页合计行不会被重复计入。',
-    '7. 颜色约定：蓝色字体 = 可修改的输入假设；黑色 = 计算结果；灰色斜体 = 说明文字；收入明细 / 每日汇总 / 外部分成按日期分块配色，同一天同一色。',
-    '8. 「支出明细」类别、支付人、支付状态均为下拉选择；序号 1–13 为自动计提行，第 14 行起为空白备用行，金额直接填。「未付」金额自动计入「待付支出」。',
-    '9. 本表为项目核算底稿，未包含增值税、平台手续费与工作室固定管理费分摊。'
-  ];
-  let nt = secBar('七、编制说明') + NOTES.map(t=>`<div class="note-line">${t}</div>`).join('');
-
-  return kpi+ph+sa+dl+ec+al+nt;
+  return k+secBar('摄影师分成')+p+secBar('每日收入')+d+secBar('支出构成')+c+secBar('毛利分配（40/40/20）')+a+
+    `<div class="note">支出合计含 8 位摄影师按张分成、主办方 20% 分成、4 位销售工资与手工支出；毛利按 许三多 40% / 米奇 40% / 欢欢 20% 分配。</div>`;
 }
 
-/* ---------- 收入明细 ---------- */
-function tabIncome(M){
-  let html = paneHead('收入明细 · 每日实收汇总（按日期分块配色）','每天只登记一笔「当日收入总额 + 当日订单数」，不再逐笔登记。当天收款二维码统一，收入按天汇总；各摄影师的拍摄量在「外部分成」张数表（按天 × 人）登记，两边不重复。')+
-    '<table style="margin-top:8px">'+headRow([{t:'日期',w:'12%'},{t:'当日收入（元）',w:'18%'},
-      {t:'当日订单数（单）',w:'14%'},{t:'支付方式',w:'12%'},{t:'备注'}])+
-    '<tbody>'+S.income.map((r,i)=>`<tr style="background:${DAYC[i]}"><td>${DATES[i]}</td>
-      <td class="r">${inpN('income.'+i+'.amt',r.amt)}</td>
-      <td class="r">${inpN('income.'+i+'.orders',r.orders)}</td>
-      <td class="c">${inp('income.'+i+'.pay',r.pay,'ctr')}</td>
-      <td class="note">${DAYNOTE[i]}</td></tr>`).join('')+
-    `<tr class="tot"><td>合计</td><td class="r mono">${fm(M.incomeTotal)}</td><td class="r mono">${cnt(M.ordersTotal)}</td>
-     <td class="c">—</td><td>11 天全期</td></tr></tbody></table>`+
-    '<div class="note-line">1. 每天一行：蓝色格填「当日收入总额」和「当日订单数」即可，合计自动汇总到总表与每日汇总。</div>'+
-    '<div class="note-line">2. 支付方式默认「收钱吧」（当天统一收款码），可改成微信 / 支付宝等实际渠道。</div>'+
-    '<div class="note-line">3. 摄影师拍多少张，按「当天结束各自平板计数」登记到「外部分成」张数表，与本页收入无关。</div>';
-  return html;
+/* ============ 收入明细 ============ */
+function incomeTab(M){
+  let list=S.income.map((r,i)=>`<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px">
+      <b style="font-size:14px">${DATES[i].slice(5)}</b><span class="mini">${DAYNOTE[i]}</span></div>
+    ${field('当日收入（元）',inpN('income.'+i+'.amt',r.amt))}
+    ${field('当日订单数（单）',inpN('income.'+i+'.orders',r.orders))}
+    ${field('支付方式',inp('income.'+i+'.pay',r.pay,'txt'))}
+  </div>`).join('');
+  return secBar('每日收入（一天一笔）')+list+
+    `<div class="tot big"><span>合计</span><span>${fmz(M.incomeTotal)} · ${cnt(M.ordersTotal)} 单</span></div>
+     <div class="note">销售码统一，收入按天登记即可；摄影师各自拍了多少张，去「分成」页按人填张数。</div>`;
 }
 
-/* ---------- 支出明细 ---------- */
-function tabExpense(M){
-  const rows = M.exp.map(e=>{
-    const i = e.idx;
-    if(e.bidx!==undefined){
-      const b = S.blanks[e.bidx];
-      return `<tr><td class="c mono">${e.no}</td>
-        <td class="c">${inp('blanks.'+e.bidx+'.d',b.d,'ctr')}</td>
-        <td class="c">${inpL('blanks.'+e.bidx+'.cat',b.cat,'dl-cat','ctr')}</td>
-        <td class="l">${inp('blanks.'+e.bidx+'.subj',b.subj,'txt')}</td>
-        <td class="l">${inp('blanks.'+e.bidx+'.vendor',b.vendor,'txt')}</td>
-        <td class="c">${inpN('blanks.'+e.bidx+'.qty',b.qty)}</td>
-        <td class="r">${inpN('blanks.'+e.bidx+'.amt',b.amt)}</td>
-        <td class="c">${inpL('blanks.'+e.bidx+'.payer',b.payer,'dl-payer','ctr')}</td>
-        <td class="c">${inpL('blanks.'+e.bidx+'.status',b.status,'dl-status','ctr')}</td>
-        <td class="note">${esc(b.note||'')}</td></tr>`;
-    }
-    const cellAmt = e.auto
-      ? `<td class="r mono"><b>${fm(e.amt)}</b></td>`
-      : `<td class="r">${inpN('manual.'+i+'.amt',S.manual[i].amt)}</td>`;
-    const cellDate = e.auto ? '<td></td>' : `<td class="c">${inp('manual.'+i+'.d',S.manual[i].d,'ctr')}</td>`;
-    const cellCat = e.auto ? `<td class="c">${e.cat}</td>`
-      : `<td class="c">${sel('manual.'+i+'.cat',S.manual[i].cat,['道具','设备','人员工资','主办方收入分成','杂项'])}</td>`;
-    const cellSubj = e.auto ? `<td>${esc(e.subj)}</td>`
-      : `<td class="l">${inp('manual.'+i+'.subj',S.manual[i].subj,'txt')}</td>`;
-    const cellVendor = e.auto ? `<td>${esc(e.vendor)}</td>`
-      : `<td class="l">${inp('manual.'+i+'.vendor',S.manual[i].vendor,'txt')}</td>`;
-    const cellQty = e.auto ? `<td class="c mono"><b>${e.qty}</b></td>`
-      : `<td class="c">${inpN('manual.'+i+'.qty',S.manual[i].qty)}</td>`;
-    const cellPayer = e.auto ? '<td></td>'
-      : `<td class="c">${sel('manual.'+i+'.payer',S.manual[i].payer,['','三多','米奇','其他'])}</td>`;
-    const cellStatus = e.auto ? `<td class="c">${e.status||''}</td>`
-      : `<td class="c">${sel('manual.'+i+'.status',S.manual[i].status,['','已付','未付'])}</td>`;
-    return `<tr><td class="c mono">${e.no}</td>${cellDate}${cellCat}${cellSubj}${cellVendor}${cellQty}${cellAmt}${cellPayer}${cellStatus}<td class="note">${esc(e.note)}</td></tr>`;
-  }).join('');
-
-  return paneHead('支出明细 · 付款流水账','空白台账：200 个项目行已预留。序号 1–8 为 8 位摄影师按张分成、序号 9 为主办方分成（20%）、序号 10–13 为 4 个销售岗位工资；其余行填日期 / 类别 / 科目 / 收款方 / 数量 / 金额 / 支付人 / 支付状态，未付金额自动进总表「待付支出」。')+
-    '<table style="margin-top:8px">'+headRow([{t:'序号',w:'5%'},{t:'支出日期',w:'9%'},{t:'支出类别',w:'10%'},
-      {t:'明细科目',w:'19%'},{t:'收款方 / 供应商',w:'13%'},{t:'数量',w:'5%'},{t:'金额（元）',w:'11%'},
-      {t:'支付人',w:'8%'},{t:'支付状态',w:'8%'},{t:'备注',w:'14%'}])+
-    '<tbody>'+rows+
-    `<tr class="grand"><td colspan="6">合计（自动汇总）</td><td class="r mono">${fm(M.expTotal)}</td>
-     <td></td><td></td><td class="note">支出明细合计</td></tr></tbody></table>`+
-    `<div class="plusbar"><button class="btn" onclick="addBlank(10)">＋ 再加 10 行</button>
-      <button class="btn" onclick="addBlank(-10)">− 减少 10 行</button></div>`+
-    `<datalist id="dl-cat">${['道具','设备','人员工资','主办方收入分成','杂项'].map(o=>`<option>${o}</option>`).join('')}</datalist>`+
-    `<datalist id="dl-payer">${['三多','米奇','其他'].map(o=>`<option>${o}</option>`).join('')}</datalist>`+
-    `<datalist id="dl-status">${['已付','未付'].map(o=>`<option>${o}</option>`).join('')}</datalist>`;
+/* ============ 支出明细 ============ */
+function expenseTab(M){
+  const auto=M.exp.filter(e=>e.auto);
+  const manualRows=S.manual.map((m,i)=>expRow(M.exp.find(x=>x.midx===i),i,'manual'));
+  const blankRows=S.blanks.map((b,i)=>({b,i})).filter(x=>x.b.subj||num(x.b.amt)||x.b.cat)
+    .map(x=>expRow(M.exp.find(e=>e.bidx===x.i)||{no:14+S.manual.length+x.i,amt:r2(num(x.b.amt))},x.i,'blank'));
+  const autoList=`<div class="list">${auto.map(e=>`<div class="row"><div class="d">${e.no}</div>
+    <div class="g" style="color:#4c5d6e">${esc(e.subj)}</div><div class="v">${fmz(e.amt)}</div></div>`).join('')}</div>`;
+  const dr=draft;
+  const draftCard=`<div class="card draft">
+    <div class="sec" style="margin:0 0 8px">新增支出（填完点保存）</div>
+    ${field('日期',inp('draft.d',dr.d,'txt'))}
+    ${field('类别',sel('draft.cat',dr.cat,['','道具','设备','人员工资','主办方收入分成','杂项']))}
+    ${field('科目',inp('draft.subj',dr.subj,'txt'))}
+    ${field('收款方',inp('draft.vendor',dr.vendor,'txt'))}
+    ${field('数量',inpN('draft.qty',dr.qty))}
+    ${field('金额（元）',inpN('draft.amt',dr.amt))}
+    ${field('支付人',sel('draft.payer',dr.payer,['','三多','米奇','其他']))}
+    ${field('支付状态',sel('draft.status',dr.status,['','已付','未付']))}
+    <button class="btn block" style="margin-top:10px" onclick="saveDraft()">保存这笔支出</button>
+  </div>`;
+  return `<div class="tot big"><span>支出合计</span><span>${fmz(M.expTotal)}</span></div>
+    <div class="kpis" style="margin-top:8px">${kpi('已付',fmz(M.paidTotal))}
+    ${kpi('未付',fmz(M.unpaid))}</div>`+
+    draftCard+
+    secBar('已记支出 · 点开可编辑')+manualRows.join('')+blankRows.join('')+
+    `<details class="grp" style="margin-top:12px"><summary><span>自动计提 ${auto.length} 笔（摄影师 / 主办方 / 销售工资）</span><span class="moneyR">${fmz(sum(auto.map(e=>e.amt)))}</span></summary>${autoList}</details>
+     <div class="note">保存后这笔会追加到下方列表末尾，上方表单自动清空；点列表里的行可展开修改，自己新增的行可删除。</div>`;
+}
+function expRow(e,i,kind){
+  const pre=kind==='manual'?'manual.':'blanks.';
+  const data=kind==='manual'?S.manual[i]:S.blanks[i];
+  const open=expOpen&&expOpen.k===kind&&expOpen.i===i;
+  const tag=data.status==='已付'?'<span class="tag ok">已付</span>':data.status==='未付'?'<span class="tag warn">未付</span>':'';
+  const title=data.subj||'（未填科目）';
+  const canDel=kind==='blank'||data.added;
+  return `<div class="card">
+    <div class="exp-head" onclick="toggleExp('${kind}',${i})">
+      <div class="d">${e.no||''}</div>
+      <div class="g"><b>${esc(title)}</b><div class="mini">${esc(data.cat||'未分类')}${data.payer?' · '+esc(data.payer):''}${tag}</div></div>
+      <div class="v">${fmz(r2(num(data.amt)))}</div>
+      <div class="chev">${open?'−':'+'}</div>
+    </div>
+    ${open?`<div class="exp-body" onclick="event.stopPropagation()">
+      ${field('日期',inp(pre+i+'.d',data.d,'txt'))}
+      ${field('类别',sel(pre+i+'.cat',data.cat,['','道具','设备','人员工资','主办方收入分成','杂项']))}
+      ${field('科目',inp(pre+i+'.subj',data.subj,'txt'))}
+      ${field('收款方',inp(pre+i+'.vendor',data.vendor,'txt'))}
+      ${field('数量',inpN(pre+i+'.qty',data.qty))}
+      ${field('金额（元）',inpN(pre+i+'.amt',data.amt))}
+      ${field('支付人',sel(pre+i+'.payer',data.payer,['','三多','米奇','其他']))}
+      ${field('支付状态',sel(pre+i+'.status',data.status,['','已付','未付']))}
+      ${canDel?`<div style="text-align:right"><button class="del" onclick="delRow('${kind}',${i})">删除这笔</button></div>`:''}
+    </div>`:''}
+  </div>`;
+}
+function toggleExp(k,i){expOpen=(expOpen&&expOpen.k===k&&expOpen.i===i)?null:{k,i};render();}
+function saveDraft(){
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  if(!draft.subj&&!num(draft.amt)){alert('请至少填写科目或金额');return;}
+  S.manual.push(Object.assign({},draft,{added:true}));
+  draft=blankDraft();expOpen=null;save();render();
+  window.scrollTo({top:0});
+}
+function delRow(kind,i){
+  if(!confirm('删除这笔支出？'))return;
+  if(kind==='blank')S.blanks.splice(i,1);else S.manual.splice(i,1);
+  expOpen=null;save();render();
 }
 
-/* ---------- 每日汇总 ---------- */
-function tabDaily(M){
-  let d = secBar('一、每日收入、张数与分成')+
-    '<table>'+headRow([{t:'日期',w:'11%'},{t:'订单数（单）',w:'9%'},{t:'当日实收（元）',w:'11%'},
-      {t:'当日张数（张）',w:'10%'},{t:'当日分成（元）',w:'11%'},{t:'累计实收（元）',w:'11%'},
-      {t:'占全期比',w:'8%'},{t:'值班说明'}])+
-    '<tbody>'+M.daily.map((r,i)=>{
-      const pct = M.incomeTotal>0?r.amt/M.incomeTotal:0;
-      return `<tr style="background:${DAYC[i]}"><td>${r.date}</td><td class="r mono">${cnt(r.orders)}</td>
-      <td class="r mono">${fm(r.amt)}</td><td class="r mono">${cnt(r.qtyRaw)}</td>
-      <td class="r mono">${fm(r.share)}</td><td class="r mono">${fm(r.cum)}</td><td class="r mono">${pc(pct)}</td>
-      <td class="note">${DAYNOTE[i]}</td></tr>`;}).join('')+
-    `<tr class="tot"><td>合计</td><td class="r mono">${cnt(M.ordersTotal)}</td><td class="r mono">${fm(M.incomeTotal)}</td>
-     <td class="r mono">${cnt(sum(M.daily.map(x=>x.qtyRaw)))}</td><td class="r mono">${fm(sum(M.daily.map(x=>x.share)))}</td>
-     <td class="r mono">${fm(M.incomeTotal)}</td><td class="r mono">${M.incomeTotal>0?'100.0%':'0.0%'}</td>
-     <td>11 天全期</td></tr></tbody></table>`;
+/* ============ 每日汇总 ============ */
+function dailyTab(M){
+  let list=M.daily.map((x,i)=>`<div class="row"><div class="d">${x.date.slice(5)}</div>
+    <div class="g">${cnt(x.orders)} 单 · ${cnt(x.qty)} 张 · 分成 ${fm(x.share)}</div>
+    <div class="v">${fm(x.amt)}</div></div>`).join('');
+  let pay=M.payers.map(p=>`<div class="card"><div class="line"><span class="k">${esc(p.n)} · 应付</span><span class="v">${fm(p.due)}</span></div>
+    <div class="line"><span class="k">已付</span><span class="v">${fm(p.paid)}</span></div>
+    <div class="line"><span class="k">未付</span><span class="v">${fm(p.left)}</span></div>
+    <div class="line"><span class="k">已付比例</span><span class="v">${pc(p.ratio)}</span></div></div>`).join('');
+  return `<div class="list">${list}<div class="row" style="background:#F4F8FC"><div class="d">合计</div>
+    <div class="g">${cnt(M.ordersTotal)} 单 · ${cnt(sum(M.daily.map(x=>x.qty)))} 张</div>
+    <div class="v">${fmz(M.incomeTotal)}</div></div></div>`+
+    secBar('支付人结算')+pay+
+    `<div class="card"><div class="line"><span class="k">未指定（未填支付人）</span><span class="v">${fm(M.unassigned)}</span></div>
+     <div class="line"><span class="k">支出合计（含未指定）</span><span class="v">${fmz(M.expTotal)}</span></div>
+     <div class="line"><span class="k">已付合计</span><span class="v">${fmz(M.paidTotal)}</span></div></div>
+     <div class="note">「未指定」= 自动计提行 + 没填支付人的手工支出；支付状态没标「已付」的，都算未付。</div>`;
+}
 
-  const emptyPayers = 4;
-  let pr='';
-  for(let i=0;i<emptyPayers;i++){
-    const p = M.payers[i];
-    if(p){
-      pr += `<tr><td class="l">${esc(p.n)}</td><td class="r mono">${fm(p.due)}</td><td class="r mono">${fm(p.paid)}</td>
-        <td class="r mono">${fm(p.left)}</td><td class="r mono">${pc(p.ratio)}</td>
-        <td class="note">${i===0?'负责人许三多，统一付款':i===1?'负责人米奇，统一付款':''}</td></tr>`;
-    }else{
-      pr += `<tr><td class="l"></td><td class="r mono">-</td><td class="r mono">-</td><td class="r mono">-</td>
-        <td class="r mono"></td><td></td></tr>`;
-    }
+/* ============ 外部分成 ============ */
+function shareTab(M){
+  const d=selDate,day=M.daily[d];
+  let chips=`<div class="chips">${DATES.map((x,i)=>`<div class="chip${i===d?' on':''}" onclick="pickDate(${i})">${x.slice(5)}</div>`).join('')}</div>`;
+  let dayCard=`<div class="card">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+      <b>${DATES[d]} ${DAYNOTE[d]}</b><span class="mini">当天 ${cnt(day.qty)} 张 · ${fmz(day.share)}</span></div>`+
+    S.photos.map((p,j)=>{
+      const q=num(S.qty[d][j]);
+      const ds=p.flag==='否'?0:r2(q*num(S.rates.photoPrice));
+      return `<div class="field inline3">
+        <label>${esc(p.n)}${p.flag==='否'?'<span class="tiny">不计提</span>':''}</label>
+        ${inpN('qty.'+d+'.'+j, S.qty[d][j])}
+        <span class="dshare">${fmz(ds)}</span>
+      </div>`;
+    }).join('')+
+    `</div>`;
+
+  let photoTable=`<div class="list">${M.photos.map(p=>`<div class="row">
+      <div class="d">${esc(p.n)}</div>
+      <div class="g">${p.flag==='否'?'不计提':(p.qty>0?'出勤 '+p.days+' 天 · '+cnt(p.qty)+' 张 · '+fm(M.price)+'/张':'未登记')}</div>
+      <div class="v">${fm(p.share)}</div></div>`).join('')}
+    <div class="row" style="background:#F4F8FC"><div class="d">合计</div>
+      <div class="g">${cnt(M.qtyTotal)} 张</div><div class="v">${fmz(M.shareTotal)}</div></div></div>`;
+
+  let saleCards=M.sales.map((s,i)=>{
+    const sd=S.saleData[i]||{};
+    let extra='';
+    if(s.mode==='按天') extra=field('出勤天数（天）',inpN('saleData.'+i+'.days',sd.days));
+    if(s.mode==='按单') extra=field('按单单价（元/单）',inpN('saleData.'+i+'.unit',sd.unit));
+    if(s.mode==='按比例') extra=field('提成比例',inpN('saleData.'+i+'.rate',sd.rate));
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px">
+        <b style="font-size:14px">${esc(s.n)}</b><span style="font-size:15px;font-weight:700">${fm(s.wage)}</span></div>
+      ${field('计薪方式',sel('sales.'+i+'.mode',s.mode,['按天','按单','按比例','不计薪']))}
+      ${s.mode!=='不计薪'?field('日薪（元/天）',inpN('sales.'+i+'.wage',s.wage),'改这里同改参数'):''}
+      ${extra}
+      ${s.mode!=='按单'?field('成交单数（单）',inpN('saleData.'+i+'.orders',sd.orders)):''}
+      ${s.mode!=='按比例'?field('成交额（元）',inpN('saleData.'+i+'.amount',sd.amount)):''}
+    </div>`;}).join('');
+
+  return secBar('一、按天登记张数')+chips+dayCard+
+    `<div class="note">一格 = 某位摄影师当天的总张数；许三多、欢欢标记「否」，填了也不计提。</div>`+
+    secBar('二、张数与分成（'+fm(M.price)+'/张）')+photoTable+
+    secBar('三、销售工资')+saleCards+
+    `<div class="tot"><span>销售工资合计</span><span>${fm(sum(M.sales.map(s=>s.wage)))}</span></div>`;
+}
+function pickDate(i){selDate=i;render();}
+
+/* ============ 参数 ============ */
+function paramsTab(M){
+  let basic=`<div class="card">
+    ${field('项目名称',inp('info.name',S.info.name,'txt'))}
+    ${field('合作方',inp('info.partner',S.info.partner,'txt'))}
+    ${field('开始日期',inp('info.start',S.info.start,'txt'))}
+    ${field('结束日期',inp('info.end',S.info.end,'txt'))}
+    ${field('天数',inpN('info.days',S.info.days))}
+  </div>`;
+  let rates=`<div class="card">
+    ${field('主办方分成比例（%）',inpN('pct.organizer',num(S.rates.organizer)*100))}
+    ${field('摄影师单价（元/张）',inpN('rates.photoPrice',S.rates.photoPrice))}
+    ${field('销售按单提成（元/单）',inpN('rates.salePerOrder',S.rates.salePerOrder))}
+    ${field('销售成交比例（%）',inpN('pct.saleRate',num(S.rates.saleRate)*100))}
+    ${field('目标毛利率（%）',inpN('pct.targetMargin',num(S.rates.targetMargin)*100))}
+    ${field('目标收入（元）',inpN('rates.targetRevenue',S.rates.targetRevenue))}
+  </div>`;
+  let owners=`<div class="card">${S.owners.map((o,i)=>
+    `<div class="field"><label>${inp('owners.'+i+'.n',o.n,'txt')}</label>${inpN('pctOwner.'+i,num(o.p)*100)}</div>`).join('')}
+    <div class="line"><span class="k">合计</span><span class="v">${pc(sum(S.owners.map(o=>num(o.p))))}</span></div></div>`;
+  let photos=`<div class="card">${S.photos.map((p,i)=>
+    `<div class="field"><label>${inp('photos.'+i+'.n',p.n,'txt')}</label>${sel('photos.'+i+'.flag',p.flag,['是','否'])}</div>`).join('')}
+    <div class="note">「是」= 按张计提；「否」= 负责人，只参与毛利分红。</div></div>`;
+  let sales=`<div class="card">${S.sales.map((s,i)=>
+    `<div class="field"><label>${inp('sales.'+i+'.n',s.n,'txt')}</label>${sel('sales.'+i+'.mode',s.mode,['按天','按单','按比例','不计薪'])}</div>`).join('')}</div>`;
+  let payers=`<div class="card">${S.payers.map((p,i)=>
+    `<div class="field"><label>支付人 ${i+1}</label>${inp('payers.'+i,p,'txt')}</div>`).join('')}</div>`;
+  return secBar('一、项目基本信息')+basic+secBar('二、分成与计提标准')+rates+
+    secBar('三、负责人分成占比（%）')+owners+secBar('四、摄影师名单')+photos+
+    secBar('五、销售名单')+sales+secBar('六、支付人名单')+payers+
+    `<div class="bar"><button class="btn ghost block" onclick="resetAll()">恢复初始数据</button></div>`;
+}
+function resetAll(){if(confirm('恢复为初始空白模板？当前填写内容会清空。')){S=initial();save();render();}}
+
+/* ============ 事件 ============ */
+document.addEventListener('input',e=>{
+  const el=e.target,k=el.dataset.k;
+  if(!k)return;
+  if(k.startsWith('draft.')){
+    const f=k.split('.')[1];draft[f]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value;return;
   }
-  let p2 = secBar('二、支付人结算（按「支出明细」支付状态）')+
-    '<table>'+headRow([{t:'支付人',w:'13%'},{t:'应付合计（元）',w:'14%'},{t:'已付（元）',w:'13%'},
-      {t:'未付（元）',w:'13%'},{t:'已付比例',w:'10%'},{t:'备注'}])+
-    `<tbody>${pr}
-      <tr><td class="l">未指定（未填）</td><td class="r mono">${fm(M.unassigned)}</td><td class="r mono">-</td>
-      <td class="r mono">${fm(M.unassigned)}</td><td class="r mono">0.0%</td>
-      <td class="note">含自动计提行，未标「已付」→ 计入未付</td></tr>
-      <tr class="tot"><td>合计</td><td class="r mono">${fm(M.expTotal)}</td>
-      <td class="r mono">${fm(sum(M.payers.map(p=>p.paid)))}</td>
-      <td class="r mono">${fm(M.expTotal-sum(M.payers.map(p=>p.paid)))}</td>
-      <td class="r mono">${pc(M.expTotal>0?sum(M.payers.map(p=>p.paid))/M.expTotal:0)}</td>
-      <td>全部支出合计（含未指定）</td></tr></tbody></table>`;
-
-  const notes = [
-    '1. 每日张数与当日分成取「外部分成」张数表；分成按「是否计提」自动扣除负责人（许三多、欢欢）。',
-    '2. 订单数与实收取「收入明细」当天那一行（每天一笔总量）；支付人结算按「支出明细」支付人列汇总，「未指定」= 总支出 − 各支付人合计。'
-  ].map(t=>`<div class="note-line">${t}</div>`).join('');
-
-  return paneHead('每日收支 · 当日张数与摄影师分成（2026-12-04 至 12-14）','按天汇总当日订单数、实收、摄影师总张数与应发分成；收入与单数来自「收入明细」每日一行，张数来自「外部分成」张数表。当天二维码统一，不按摄影师拆收入。') + d + p2 + notes;
-}
-
-/* ---------- 外部分成 ---------- */
-function tabShare(M){
-  let a = secBar('一、按摄影师汇总（应发分成 = 张数 × 单价）')+
-    '<table>'+headRow([{t:'摄影师',w:'15%'},{t:'是否计提',w:'9%'},{t:'拍摄天数',w:'9%'},{t:'张数（张）',w:'10%'},
-      {t:'单价（元/张）',w:'11%'},{t:'应发分成（元）',w:'12%'},{t:'占分成比',w:'9%'}])+
-    '<tbody>'+M.photos.map(p=>`<tr><td class="name">${esc(p.n)}</td><td class="c">${p.flag}</td>
-      <td class="r mono">${cnt(p.days)}</td><td class="r mono"><b>${cnt(p.qty)}</b></td>
-      <td class="r mono">${fm(M.price)}</td><td class="r mono"><b>${fm(p.share)}</b></td>
-      <td class="r mono">${pc(M.photoShareTotal>0?p.share/M.photoShareTotal:0)}</td></tr>`).join('')+
-    `<tr class="tot"><td>合计</td><td class="c">—</td><td class="r mono">${cnt(sum(M.photos.map(p=>p.days)))}</td>
-     <td class="r mono">${cnt(M.photoQtyTotal)}</td><td class="r mono">${fm(M.price)}</td>
-     <td class="r mono">${fm(M.photoShareTotal)}</td><td class="r mono">${M.photoShareTotal>0?'100.0%':'0.0%'}</td></tr></tbody></table>`;
-
-  let cols = [{t:'日期',w:'9%'}].concat(M.photos.map(p=>({t:esc(p.n),w:'8%'})))
-    .concat([{t:'当日张数',w:'8%'},{t:'当日应发分成',w:'10%'}]);
-  let grid='';
-  DATES.forEach((d,i)=>{
-    let cells = M.photos.map((p,j)=>
-      `<td class="c">${inpN(`qty.${i}.${j}`, S.qty[i][j])}</td>`).join('');
-    const r = M.daily[i];
-    grid += `<tr style="background:${DAYC[i]}"><td>${d}</td>${cells}
-      <td class="r mono"><b>${r.qtyRaw?cnt(r.qtyRaw):''}</b></td>
-      <td class="r mono"><b>${r.share?fm(r.share):''}</b></td></tr>`;
-  });
-  let coefRow = `<tr class="factor"><td>计提系数（1=计提 / 0=不计）</td>`+
-    M.photos.map(p=>`<td class="c">${p.coef}</td>`).join('')+'<td></td><td></td></tr>';
-  let gridTotal = `<tr class="tot"><td>合计</td>`+
-    M.photos.map(p=>`<td class="c mono">${cnt(p.qty)}</td>`).join('')+
-    `<td class="r mono">${cnt(sum(M.daily.map(x=>x.qtyRaw)))}</td>
-     <td class="r mono">${fm(sum(M.daily.map(x=>x.share)))}</td></tr>`;
-
-  let b = secBar('二、张数登记（按日期 × 摄影师，当天结束按平板计数填写）')+
-    '<table>'+headRow(cols)+'<tbody>'+grid+coefRow+gridTotal+'</tbody></table>';
-
-  let c = secBar('三、销售工资（按计薪方式自动计提，4 个岗位）')+
-    '<table>'+headRow([{t:'销售',w:'10%'},{t:'计薪方式',w:'8%'},{t:'出勤天数（天）',w:'9%'},{t:'日薪（元/天）',w:'9%'},
-      {t:'成交单数（单）',w:'9%'},{t:'按单价（元/单）',w:'9%'},{t:'成交额（元）',w:'11%'},
-      {t:'提成比例',w:'8%'},{t:'应发工资（元）',w:'11%'},{t:'备注'}])+
-    '<tbody>'+M.sales.map((s,i)=>`<tr><td class="name">${esc(s.n)}</td><td class="c">${esc(s.mode)}</td>
-      <td class="c">${inpN('saleData.'+i+'.days',s.days)}</td>
-      <td class="r mono">${fm(num(s.wage))}</td>
-      <td class="c">${inpN('saleData.'+i+'.orders',s.orders)}</td>
-      <td class="r">${inpN('saleData.'+i+'.unit',s.unit)}</td>
-      <td class="r">${inpN('saleData.'+i+'.amount',s.amount)}</td>
-      <td class="r">${inpN('saleData.'+i+'.rate',s.rate)}</td>
-      <td class="r mono"><b>${fm(s.wage)}</b></td>
-      <td class="note">${esc(s.d)}</td></tr>`).join('')+
-    `<tr class="tot"><td>合计</td><td class="c">—</td><td class="c mono">${cnt(sum(M.sales.map(s=>num(s.days))))}</td>
-     <td class="c">—</td><td class="c mono">${cnt(sum(M.sales.map(s=>num(s.orders))))}</td><td class="c">—</td>
-     <td class="r mono">${fm(sum(M.sales.map(s=>num(s.amount))))}</td><td class="c">—</td>
-     <td class="r mono">${fm(sum(M.sales.map(s=>s.wage)))}</td><td>销售工资合计</td></tr></tbody></table>`;
-
-  const notes = [
-    '1. 张数按「当天结束、各自平板计数」录入：一格 = 某位摄影师某天拍的总张数；没拍就留空，不要填 0。',
-    '2. 许三多、欢欢标记「否」→ 系数 0，不计外部分成，只参与项目毛利分红；其余 6 位按 7.5 元/张计提。',
-    '3. 改单价只改「参数设置」B17；改谁计提只改「参数设置」C 列，第二节的系数与当日分成自动重算。',
-    '4. 销售工资按计薪方式自动算：按天 = 出勤天数 × 日薪；按单 = 成交单数 × 按单单价；按比例 = 成交额 × 提成比例；不计薪 = 0。应发合计自动进「支出明细」序号 10–13。',
-    '5. 计薪方式与日薪取「参数设置」第五节；出勤天数、成交单数、按单单价、成交额、提成比例为蓝色格，按实际填。',
-    '6. 米奇为负责人兼销售，计薪方式「不计薪」，只统计成交额参与总表销售业绩。'
-  ].map(t=>`<div class="note-line">${t}</div>`).join('');
-  return paneHead('外部分成 · 张数计提与销售工资（7.5 元/张）','第一节按人汇总摄影师分成；第二节按「日期 × 摄影师」登记张数（当天结束数各自平板里的张数）；第三节为 4 个销售岗位的工资计提。分成 = 张数 × 7.5 元/张，标记「否」的负责人不计提；蓝色单元格为输入位，收入只在「收入明细」按天登记。') + a+b+c+notes;
-}
-
-/* ---------- 参数设置 ---------- */
-function tabParams(M){
-  let s1 = secBar('一、项目基本信息')+
-    '<table>'+headRow([{t:'字段',w:'22%'},{t:'内容',w:'30%'},{t:'单位',w:'8%'},{t:'说明'}])+
-    '<tbody>'+
-    `<tr><td>项目名称</td><td class="l">${inp('info.name',S.info.name,'txt')}</td><td class="c">—</td><td class="note">与广州国际灯光节组委会合作的旅拍业务</td></tr>`+
-    `<tr><td>合作方</td><td class="l">${inp('info.partner',S.info.partner,'txt')}</td><td class="c">—</td><td class="note">按实收收入 20% 计提主办方分成</td></tr>`+
-    `<tr><td>项目开始日期</td><td class="l">${inp('info.start',S.info.start,'ctr')}</td><td class="c">日期</td><td class="note">灯光节开幕首日</td></tr>`+
-    `<tr><td>项目结束日期</td><td class="l">${inp('info.end',S.info.end,'ctr')}</td><td class="c">日期</td><td class="note">灯光节闭幕、撤场结算日</td></tr>`+
-    `<tr><td>项目天数</td><td class="r mono">${num(S.info.days)}</td><td class="c">天</td><td class="note">12-04 至 12-14，用于日均收入与现场统筹核算</td></tr>`+
-    `<tr><td>结算币种</td><td class="l">${inp('info.currency',S.info.currency,'txt')}</td><td class="c">元</td><td class="note">全表金额单位统一为元，保留两位小数</td></tr>`+
-    `<tr><td>摄影师岗位数</td><td class="r mono">${num(S.info.photoPosts)}</td><td class="c">个</td><td class="note">收入、张数与分成按 8 个摄影岗位分别核算</td></tr>`+
-    `<tr><td>销售岗位数</td><td class="r mono">${num(S.info.salesPosts)}</td><td class="c">个</td><td class="note">米奇（负责人兼销售）+ 安娜 + 2 名兼职销售</td></tr>`+
-    '</tbody></table>';
-
-  const rates = [
-    ['主办方收入分成比例','rates.organizer',S.rates.organizer,'%','按项目实收收入计提，支付广州国际灯光节组委会（原项目分成已取消）'],
-    ['摄影师分成单价（按张）','rates.photoPrice',S.rates.photoPrice,'元/张','分成 = 拍摄张数 × 本单价；即摄影师工资（原 25% 比例计提已停用）'],
-    ['销售按单提成','rates.salePerOrder',S.rates.salePerOrder,'元/单','计薪方式选「按单」时生效，按该销售的跟单单数计提'],
-    ['销售成交额提成比例','rates.saleRate',S.rates.saleRate,'%','计薪方式选「按比例」时生效，按成交额计提'],
-    ['目标毛利率','rates.targetMargin',S.rates.targetMargin,'%','项目立项目标，用于总表「目标毛利率达成率」'],
-    ['目标收入','rates.targetRevenue',S.rates.targetRevenue,'元','项目立项收入目标，用于总表「目标收入完成率」']
-  ];
-  let s2 = secBar('二、分成与计提标准')+
-    '<table>'+headRow([{t:'假设项',w:'26%'},{t:'取值',w:'16%'},{t:'单位',w:'10%'},{t:'说明'}])+
-    '<tbody>'+rates.map(([n,k,v,u,d])=>`<tr><td>${n}</td><td class="r">${(k==='rates.organizer'||k==='rates.saleRate'||k==='rates.targetMargin')?pctInp(k,v):inpN(k,v)}</td>
-      <td class="c">${u}</td><td class="note">${d}</td></tr>`).join('')+
-    '</tbody></table>';
-
-  let s3 = secBar('三、项目负责人分成占比（3 位，按毛利分配）')+
-    '<table>'+headRow([{t:'负责人',w:'22%'},{t:'占比',w:'14%'},{t:'单位',w:'8%'},{t:'说明'}])+
-    '<tbody>'+S.owners.map((o,i)=>`<tr><td>${inp('owners.'+i+'.n',o.n,'txt')}</td>
-      <td class="r">${pctInp('owners.'+i+'.p',o.p)}</td><td class="c">%</td>
-      <td class="note">${esc(o.d)}</td></tr>`).join('')+
-    `<tr class="tot"><td>合计</td><td class="r mono">${pc(sum(S.owners.map(o=>num(o.p))))}</td><td class="c">%</td>
-     <td class="note">三人合计须为 100%，否则分配后仍有余额</td></tr></tbody></table>`;
-
-  let s4 = secBar('四、人工与执行单价')+
-    '<table>'+headRow([{t:'项目',w:'22%'},{t:'单价',w:'16%'},{t:'单位',w:'12%'},{t:'说明'}])+
-    '<tbody>'+S.units.map((u,i)=>`<tr><td>${u.n}</td><td class="r">${inpN('units.'+i+'.v',u.v)}</td>
-      <td class="c">${u.u}</td><td class="note">${esc(u.d)}</td></tr>`).join('')+'</tbody></table>';
-
-  let s5 = secBar('五、销售名单（4 名：负责人兼销售 1 + 普通销售 1 + 兼职 2）')+
-    '<table>'+headRow([{t:'姓名',w:'20%'},{t:'计薪方式',w:'14%'},{t:'日薪（元/天）',w:'14%'},{t:'说明'}])+
-    '<tbody>'+S.sales.map((s,i)=>`<tr><td>${inp('sales.'+i+'.n',s.n,'txt')}</td>
-      <td class="c">${sel('sales.'+i+'.mode',s.mode,['按天','按单','按比例','不计薪'])}</td>
-      <td class="r">${inpN('sales.'+i+'.wage',s.wage)}</td>
-      <td class="note">${esc(s.d)}</td></tr>`).join('')+'</tbody></table>';
-
-  let s6 = secBar('六、口径说明')+[
-    '1. 本页假设与单价为立项确认口径，修改后总表、每日汇总、外部分成与明细计提金额同步重算。',
-    '2. 外部分成：分成 = 拍摄张数 × 7.5 元/张（B17）。张数在「外部分成」页按「日期 × 摄影师」填写并按人汇总；C 列标「否」的负责人不计摄影工资，只参与毛利分成。',
-    '3. 主办方分成按全项目实收 × 20%（B16）一次性计提，不与原「项目分成」重复。',
-    '4. 销售工资：4 个岗位，米奇不计薪；安娜与 2 名兼职按天计薪。计薪方式与日薪在本页，出勤天数、成交单数、按单单价、成交额、提成比例在「外部分成」第三节填写，应发工资自动计入支出明细；改计薪方式只需切换本页下拉。',
-    '5. 负责人占比：安娜已退出合伙人，剩许三多 40% / 米奇 40% / 欢欢 20%，用于毛利分配，不作为支出重复扣减。'
-  ].map(t=>`<div class="note-line">${t}</div>`).join('');
-
-  let s7 = secBar('七、摄影师名单（收入、张数、分成与下拉均引用本区；C 列标记是否计提摄影工资）')+
-    '<table>'+headRow([{t:'岗位',w:'12%'},{t:'摄影师姓名',w:'18%'},{t:'摄影工资计提',w:'14%'},{t:'说明'}])+
-    '<tbody>'+S.photos.map((p,i)=>`<tr><td>摄影师 ${i+1}</td>
-      <td>${inp('photos.'+i+'.n',p.n,'txt')}</td>
-      <td class="c">${sel('photos.'+i+'.flag',p.flag,['是','否'])}</td>
-      <td class="note">${esc(p.d)}</td></tr>`).join('')+'</tbody></table>';
-
-  let s8 = secBar('八、支付人名单（支出明细「支付人」列的下拉来源，可随时增改）')+
-    '<table>'+headRow([{t:'序号',w:'12%'},{t:'支付人',w:'20%'},{t:'单位',w:'8%'},{t:'说明'}])+
-    '<tbody>'+S.payers.map((p,i)=>`<tr><td>支付人 ${i+1}</td>
-      <td>${inp('payers.'+i,p,'txt')}</td><td class="c">—</td>
-      <td class="note">${i===0?'负责人许三多（简称三多），统一付款':i===1?'负责人米奇，统一付款':''}</td></tr>`).join('')+'</tbody></table>';
-
-  return paneHead('参数设置与计算假设','说明：蓝色字体单元格为可修改的输入假设，其余汇总与计算全部由公式引用；修改后总表、每日汇总、外部分成与计提金额自动重算。') + s1+s2+s3+s4+s5+s6+s7+s8;
-}
-
-/* ===================== 交互 ===================== */
-function addBlank(n){
-  const N = Math.max(10, S.blanks.length + n);
-  S.blanks = Array.from({length:N},(_,i)=>S.blanks[i]||{d:'',cat:'',subj:'',vendor:'',qty:null,amt:null,payer:'',status:'',note:''});
-  save(); render();
-}
-
-document.addEventListener('change', e=>{
-  const el = e.target;
-  const k = el.dataset.k;
-  if(!k) return;
-  let v = el.value;
-  if(el.type==='number') v = v===''?null:Number(v);
-  if(v!==null && el.dataset && el.dataset.scale) v = Number(v)*Number(el.dataset.scale);
-  if(k.startsWith('blanks.')){ setPath(S,k,v); save(); render(); return; }
-  setPath(S, k, v);
-  save();
-  render();
+  if(k.startsWith('qty.')){
+    const parts=k.split('.'),di=+parts[1],pi=+parts[2];
+    const v=el.value===''?null:Number(el.value);S.qty[di][pi]=v;
+    const price=num(S.rates.photoPrice),p=S.photos[pi],q=num(v);
+    const ds=p.flag==='否'?0:r2(q*price);
+    const row=el.closest('.field');if(row){const sp=row.querySelector('.dshare');if(sp)sp.textContent=fmz(ds);}
+    let tq=0,ts=0;S.qty[di].forEach((qq,j)=>{const q2=num(qq),pp=S.photos[j];tq+=q2;if(pp.flag!=='否')ts+=r2(q2*price);});
+    const mini=document.querySelector('#view .card .mini');if(mini)mini.textContent=`当天 ${cnt(tq)} 张 · ${fmz(ts)}`;
+  }
 });
-document.addEventListener('keydown', e=>{
-  if(e.key==='Enter' && e.target.tagName==='INPUT'){ e.target.blur(); }
+document.addEventListener('change',e=>{
+  const el=e.target,k=el.dataset.k;
+  if(!k)return;
+  if(k.startsWith('pct.')) {setP(S,'rates.'+k.split('.')[1],num(el.value)/100);save();render();return;}
+  if(k.startsWith('pctOwner.')) {setP(S,'owners.'+k.split('.')[1]+'.p',num(el.value)/100);save();render();return;}
+  if(k.startsWith('draft.')) {const f=k.split('.')[1];draft[f]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value;render();return;}
+  let v=el.value;
+  if(el.type==='number')v=v===''?null:Number(v);
+  setP(S,k,v);save();render();
 });
-window.addEventListener('resize', ()=>{});
-
+/* ============ 备份 ============ */
+function exportData(){
+  const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='灯光节账本备份-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importData(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{const j=JSON.parse(ev.target.result);
+    if(!confirm('导入会覆盖本机当前数据，确认？'))return;
+    S=Object.assign(initial(),j);save();render();alert('导入成功');}
+    catch(err){alert('不是有效的备份文件');}};
+  r.readAsText(f);inp.value='';
+}
 render();
 </script>
 </body>
