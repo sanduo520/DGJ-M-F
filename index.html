@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0F3B5D">
 <title>灯光节旅拍账本 · 手机版</title>
 <style>
@@ -32,11 +32,12 @@ nav .t.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight
 .field label{font-size:13.5px;color:#4c5d6e;flex:1}
 .field label .tiny{display:block;font-size:11px;color:#9aa9b8;margin-top:2px}
 .field .hint{font-size:11px;color:#9aa9b8;flex:1;line-height:1.4}
-input,select{font:inherit;font-size:15px;color:var(--inblue);font-weight:600;border:1px solid #D5E2EE;
-  background:#FFFCF0;border-radius:8px;padding:7px 9px;outline:none;min-width:0}
+input,select{font:inherit;font-size:16px;color:var(--inblue);font-weight:600;border:1px solid #D5E2EE;
+  background:#FFFCF0;border-radius:8px;padding:7px 9px;outline:none;min-width:0;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%}
 input:focus,select:focus{border-color:var(--blue);background:#fff}
-.field input[type=number]{width:122px;text-align:right}
-.field input[type=date]{width:148px}
+.field input[type=number]{width:116px;text-align:right}
+.field input[type=date]{width:142px}
 .field input.txt{width:58%}
 .moneyR{font-weight:700;font-variant-numeric:tabular-nums}
 .tot{background:var(--total);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;
@@ -149,7 +150,9 @@ function initial(){
 }
 let S=initial();
 try{const raw=localStorage.getItem('gz-lightfest-mobile');if(raw)S=Object.assign(initial(),JSON.parse(raw));}catch(e){}
-function save(){try{localStorage.setItem('gz-lightfest-mobile',JSON.stringify(S));}catch(e){}}
+let saveTimer=null;
+function save(){try{clearTimeout(saveTimer);saveTimer=setTimeout(()=>{localStorage.setItem('gz-lightfest-mobile',JSON.stringify(S));},120);}catch(e){}}
+function saveNow(){try{localStorage.setItem('gz-lightfest-mobile',JSON.stringify(S));}catch(e){}}
 const num=v=>{const n=Number(v);return (v===''||v===null||v===undefined||Number.isNaN(n))?0:n;};
 const sum=a=>a.reduce((x,y)=>x+num(y),0);
 const r2=v=>Math.round(v*100)/100;
@@ -497,6 +500,8 @@ function importData(inp){
   r.readAsText(f);inp.value='';
 }
 render();
+window.addEventListener('beforeunload',saveNow);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow();});
 </script>
 </body>
 </html>
