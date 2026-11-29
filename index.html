@@ -59,6 +59,9 @@ input:focus,select:focus{border-color:var(--blue);background:#fff}
 .btn.ghost{background:#fff;color:var(--navy);border:1px solid #CBD9E6}
 .btn.warn{background:#c0392b}
 .btn.block{width:100%}
+.cfg-row{display:flex;gap:8px;align-items:center;margin-top:4px}
+.cfg-row input.txt{width:auto;flex:1}
+.clr{border:1px solid #CBD9E6;background:#fff;color:#5a6b7d;border-radius:8px;padding:9px 11px;font-size:12.5px;white-space:nowrap}
 .bar{display:flex;gap:8px;margin:10px 0}
 .tagin{font-size:11px;color:#fff;background:var(--blue);border-radius:10px;padding:2px 8px;margin-left:6px}
 .tagout{font-size:11px;color:#fff;background:#c0392b;border-radius:10px;padding:2px 8px;margin-left:6px}
@@ -200,12 +203,14 @@ function saveNow(){try{localStorage.setItem(LS,JSON.stringify(S));cloudPush();}c
 
 /* ============ 云端同步（Supabase REST） ============ */
 function cloudReady(){return !!(cloudCfg.url&&cloudCfg.anonKey);}
-function cloudBase(){return cloudCfg.url.replace(/\/+$/,'');}
-function cloudHeaders(){
+function cloudBase(){let u=String(cloudCfg.url||'').trim().replace(/\/+$/,'');if(u&&u.indexOf('http')!==0)u='https://'+u;return u;}
+function cloudHeaders(extra){
   const h={'apikey':cloudCfg.anonKey,'Content-Type':'application/json'};
   if(/^eyJ/.test(cloudCfg.anonKey||''))h['Authorization']='Bearer '+cloudCfg.anonKey;
+  if(extra)Object.assign(h,extra);
   return h;
 }
+function netErr(e){const m=String((e&&e.message)||'');if(/fetch|network|load failed|networkerror|failed to fetch/i.test(m))return '网络不可达：项目休眠或链路被拦，可换手机流量重试';return m;}
 function errText(r){if(r.status===401)return '鉴权失败：检查公钥是否复制完整';if(r.status===404)return '未找到 ledger 表：请先在项目里执行建表 SQL';return '服务错误 '+r.status;}
 let pushTimer=null,lastPullAt='';
 function setCloudStatus(t){const el=document.getElementById('cloudStat');if(el)el.textContent=t;}
@@ -216,12 +221,11 @@ function cloudPush(){
     try{
       localAt=new Date().toISOString();localStorage.setItem(LS_AT,localAt);
       const body={id:'main',data:S,updated_at:localAt};
-      const r=await fetch(cloudBase()+'/rest/v1/ledger',{method:'POST',headers:cloudHeaders(),
-        Prefer:'resolution=merge-duplicates',body:JSON.stringify(body)});
+      const r=await fetch(cloudBase()+'/rest/v1/ledger',{method:'POST',headers:cloudHeaders({'Prefer':'resolution=merge-duplicates'}),body:JSON.stringify(body)});
       if(!r.ok)throw new Error(errText(r));
       cloudCfg.online=true;cloudCfg.lastSync=new Date().toISOString();cloudCfg.cloudCount=countRecords(S);
       persistCloud();setCloudStatus('云端已同步');
-    }catch(e){cloudCfg.online=false;persistCloud();setCloudStatus('云端同步失败：'+(e.message||'网络不可达'));}
+    }catch(e){cloudCfg.online=false;persistCloud();setCloudStatus('云端同步失败：'+netErr(e));}
   },1500);
 }
 async function cloudPull(){
@@ -240,12 +244,11 @@ async function cloudPull(){
     }
     cloudCfg.online=true;cloudCfg.lastSync=new Date().toISOString();persistCloud();
     setCloudStatus('云端已连接');
-  }catch(e){cloudCfg.online=false;persistCloud();setCloudStatus('云端不可达：'+(e.message||'请检查网络与配置'));}
+  }catch(e){cloudCfg.online=false;persistCloud();setCloudStatus('云端不可达：'+netErr(e));}
 }
 async function manualSync(){await cloudPull();await cloudPush();render();}
 function toggleAuto(){cloudCfg.auto=cloudCfg.auto===false?true:false;persistCloud();if(cloudCfg.auto)cloudPull();render();}
-function logoutCloud(){if(!confirm('退出后本机仍保留数据，但不再自动同步到云端。确认退出？'))return;
-  cloudCfg={url:'',anonKey:'',auto:true,online:false,lastSync:'',cloudCount:null};persistCloud();render();}
+function clearCloud(f){cloudCfg[f]='';persistCloud();setCloudStatus('云端未配置');render();}
 const num=v=>{const n=Number(v);return (v===''||v===null||v===undefined||Number.isNaN(n))?0:n;};
 const sum=a=>a.reduce((x,y)=>x+num(y),0);
 const r2=v=>Math.round(v*100)/100;
@@ -547,14 +550,11 @@ function syncTab(){
       <div><b>自动同步</b><div class="mini">改动后自动上传，每 15 秒自动拉取</div></div>
       <button class="switch ${cloudCfg.auto!==false?'on':''}" onclick="toggleAuto()"><span></span></button>
     </div>
-    <div class="btn-row">
-      <button class="btn" onclick="manualSync()">立即同步</button>
-      <button class="btn ghost" onclick="logoutCloud()">退出登录</button>
-    </div>
+    <button class="btn block" onclick="manualSync()">立即同步</button>
     <details class="cfg">
       <summary>连接配置（服务器地址 / anon 公钥）</summary>
-      ${field('项目地址 URL',inp('cloud.url',cloudCfg.url,'txt'))}
-      ${field('公钥（sb_publishable_ 或 eyJ）',inp('cloud.anonKey',cloudCfg.anonKey,'txt'))}
+      <div class="field"><label>项目地址 URL</label><div class="cfg-row">${inp('cloud.url',cloudCfg.url,'txt')}<button class="clr" onclick="clearCloud('url')">清除</button></div></div>
+      <div class="field"><label>公钥（sb_publishable_ 或 eyJ）</label><div class="cfg-row">${inp('cloud.anonKey',cloudCfg.anonKey,'txt')}<button class="clr" onclick="clearCloud('anonKey')">清除</button></div></div>
     </details>
   </div>
   <div class="note-pink"><b>同步说明</b>本地数据与云端一致后，切换设备可自动恢复；以更新时间最晚的记录为准，后改的覆盖先改的。换设备前先在旧设备点一次「立即同步」。若长时间未连接，请检查网络与密钥配置；免费项目连续 7 天不访问会被暂停，每月打开一次即可。</div>`;
