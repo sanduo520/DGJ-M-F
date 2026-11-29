@@ -36,6 +36,7 @@ input,select{font:inherit;font-size:15px;color:var(--inblue);font-weight:600;bor
   background:#FFFCF0;border-radius:8px;padding:7px 9px;outline:none;min-width:0}
 input:focus,select:focus{border-color:var(--blue);background:#fff}
 .field input[type=number]{width:122px;text-align:right}
+.field input[type=date]{width:148px}
 .field input.txt{width:58%}
 .moneyR{font-weight:700;font-variant-numeric:tabular-nums}
 .tot{background:var(--total);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;
@@ -159,6 +160,7 @@ function cnt(v){return isFinite(v)?Math.round(v).toLocaleString('zh-CN'):'-';}
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function setP(o,k,v){const ks=k.split('.');let t=o;for(let i=0;i<ks.length-1;i++)t=t[ks[i]];t[ks[ks.length-1]]=v;}
 function inpN(k,v){return `<input type="number" inputmode="decimal" step="0.01" data-k="${k}" value="${v===null||v===undefined||v===''?'':v}">`;}
+function inpDate(k,v){const iso=/^\d{4}-\d{2}-\d{2}$/.test(String(v||''))?v:'';return `<input type="date" data-k="${k}" value="${iso}">`;}
 function inp(k,v,cls){return `<input class="${cls||''}" data-k="${k}" value="${v===null||v===undefined?'':esc(v)}">`;}
 function sel(k,v,opts){return `<select data-k="${k}">${opts.map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${o||'（不选）'}</option>`).join('')}</select>`;}
 function field(lab,ctrl,hint){return `<div class="field"><label>${lab}${hint?`<span class="tiny">${hint}</span>`:''}</label>${ctrl}</div>`;}
@@ -290,7 +292,7 @@ function expenseTab(M){
   const dr=draft;
   const draftCard=`<div class="card draft">
     <div class="sec" style="margin:0 0 8px">新增支出（填完点保存）</div>
-    ${field('日期',inp('draft.d',dr.d,'txt'))}
+    ${field('日期',inpDate('draft.d',dr.d))}
     ${field('类别',sel('draft.cat',dr.cat,['','道具','设备','人员工资','主办方收入分成','杂项']))}
     ${field('科目',inp('draft.subj',dr.subj,'txt'))}
     ${field('收款方',inp('draft.vendor',dr.vendor,'txt'))}
